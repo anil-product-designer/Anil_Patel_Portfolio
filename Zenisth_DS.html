@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <title>Building the Zenisth AI Design System</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
 <style>
@@ -1333,33 +1334,11 @@
     <meta property="og:title" content="Anil Patel - Product Designer">
     <meta property="og:description" content="Anil Patel is a Product Designer working across SaaS, AI, and mobile products. View my portfolio and case studies.">
     <meta property="og:site_name" content="Anil Patel Portfolio">
+  <meta property="og:image" content="assets/images/7.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Anil Patel - Product Designer">
     <meta name="twitter:description" content="Anil Patel is a Product Designer working across SaaS, AI, and mobile products. View my portfolio and case studies.">
-
-
-  <style>
-    @media (max-width: 900px) {
-      .hero-meta {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 16px !important;
-      }
-      .hero-meta-item {
-        flex: 1 1 calc(50% - 16px) !important;
-        min-width: 140px !important;
-        padding: 0 !important;
-        border: none !important;
-      }
-      .meta-card {
-        flex: 1 1 calc(50% - 16px) !important;
-        min-width: 140px !important;
-        /* Kept padding and border for .meta-card */
-        padding: 16px !important;
-        border: 1px solid var(--border) !important;
-      }
-    }
-  </style>
+  <meta name="twitter:image" content="assets/images/7.webp">
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -1483,9 +1462,15 @@
       pointer-events: auto;
     }
   }
-</style>
-
-</head>
+  .project-nav-section { padding: 80px 48px; border-top: 1px solid var(--border); }
+  .project-nav-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .nav-project-card { display: block; padding: 36px; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: inherit; background: var(--surface, rgba(255,255,255,0.02)); transition: transform 0.25s ease, border-color 0.25s ease; }
+  .nav-project-card:hover { transform: translateY(-4px); border-color: var(--accent, #a855f7); }
+  .nav-project-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted, #888); display: block; margin-bottom: 10px; }
+  .nav-project-title { font-size: 26px; font-weight: 700; margin: 0 0 14px; }
+  .nav-project-btn { font-size: 13px; color: var(--accent, #a855f7); }
+  @media (max-width: 768px) { .project-nav-section { padding: 56px 24px; } .project-nav-grid { grid-template-columns: 1fr; } }
+</style></head>
 <body>
 
 <!-- NAV -->
@@ -2132,6 +2117,22 @@
     <div class="final-quote-author">— Founding Designer, Zenisth AI · 2026</div>
   </div>
 </div>
+
+<!-- NEXT PROJECT -->
+<section class="project-nav-section">
+  <div class="project-nav-grid">
+    <a href="index.html#work" class="nav-project-card">
+      <span class="nav-project-label">Portfolio</span>
+      <h2 class="nav-project-title">All Selected Work</h2>
+      <div class="nav-project-btn">← Back to Work</div>
+    </a>
+    <a href="transify-case-study.html" class="nav-project-card">
+      <span class="nav-project-label">Next Project</span>
+      <h2 class="nav-project-title">Zenisth Transify</h2>
+      <div class="nav-project-btn">Read Case Study →</div>
+    </a>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <footer>

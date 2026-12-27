@@ -120,119 +120,127 @@ document.addEventListener('DOMContentLoaded', () => {
     const TESTIMONIAL_DATA = [
         {
             id: 1,
-            name: "John Doe",
-            avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
-            description: "Amazing experience working with this team! The results exceeded my expectations."
+            name: "Hardik Soni",
+            role: "Founder & Architect",
+            avatar: "https://ui-avatars.com/api/?name=Hardik+Soni&background=4c1d95&color=ddd6fe&size=200&bold=true",
+            description: "Anil brings rare clarity to complex design problems. Beyond his strong UI/UX craft and user research, his structured product thinking elevated both our SaaS tools and multiple architecture websites we shipped across India."
         },
         {
             id: 2,
-            name: "Jane Smith",
-            avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop",
-            description: "Highly recommended! Great service and professional approach. Built incredible UI."
+            name: "Sangeet Gupta",
+            role: "Co-Founder & Product Manager",
+            avatar: "https://ui-avatars.com/api/?name=Sangeet+Gupta&background=312e81&color=c4b5fd&size=200&bold=true",
+            description: "Working with Anil as our sole Product Designer, we took four products from initial goals to launch. He absorbs business context quickly, translates ambiguous requirements into clean flows, and consistently ships thoughtful experiences."
         },
         {
             id: 3,
-            name: "Mike Johnson",
-            avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
-            description: "Exceptional quality and professionalism. Would definitely work with them again."
+            name: "Jaydeep",
+            role: "Frontend Developer",
+            avatar: "https://ui-avatars.com/api/?name=Jaydeep&background=1e1b4b&color=a78bfa&size=200&bold=true",
+            description: "Anil's design system and developer handoff made frontend execution effortless. Every component, token, and edge case was clearly documented, helping us ship four products faster without guesswork."
+        },
+        {
+            id: 4,
+            name: "Dhruvin",
+            role: "Backend Developer",
+            avatar: "https://ui-avatars.com/api/?name=Dhruvin&background=1e1b4b&color=a78bfa&size=200&bold=true",
+            description: "Collaborating with Anil bridged the gap between product requirements and technical architecture. He translated stakeholder goals into structured workflows and stayed closely involved through testing and launch."
         }
     ];
 
-    const carouselContainer = document.getElementById('testimonialCarousel');
-    const dotsContainer = document.getElementById('testimonialDots');
-    const btnPrev = document.querySelector('.t-prev');
-    const btnNext = document.querySelector('.t-next');
+    const track = document.getElementById('testimonialTrack');
 
-    if (carouselContainer && TESTIMONIAL_DATA.length > 0) {
-        let currentIndex = 0;
+    if (track && TESTIMONIAL_DATA.length > 0) {
+        // Duplicate data to create a seamless infinite scrolling loop
+        const duplicatedData = [...TESTIMONIAL_DATA, ...TESTIMONIAL_DATA];
 
-        // Create Cards
-        TESTIMONIAL_DATA.forEach((t, index) => {
+        duplicatedData.forEach((t, index) => {
             const card = document.createElement('div');
             card.className = 'testimonial-card';
-            card.dataset.index = index;
             card.innerHTML = `
                 <img src="${t.avatar}" alt="${t.name}" class="testimonial__avatar" draggable="false">
                 <h3 class="testimonial__name">${t.name}</h3>
+                <p class="testimonial__role">${t.role}</p>
                 <p class="testimonial__desc">"${t.description}"</p>
             `;
-            carouselContainer.appendChild(card);
-
-            // Create Dot
-            const dot = document.createElement('div');
-            dot.className = 't-dot';
-            dot.dataset.index = index;
-            dot.addEventListener('click', () => {
-                currentIndex = index;
-                updateCarousel();
-            });
-            dotsContainer.appendChild(dot);
+            track.appendChild(card);
         });
 
-        const cards = document.querySelectorAll('.testimonial-card');
-        const dots = document.querySelectorAll('.t-dot');
+        // Pause animation on hover
+        track.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+        track.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+    }
 
-        function updateCarousel() {
-            cards.forEach((card, index) => {
-                card.className = 'testimonial-card'; // reset classes
-                
-                if (index === currentIndex) {
-                    card.classList.add('active');
-                } else if (index === (currentIndex + 1) % cards.length) {
-                    card.classList.add('prev');
-                } else if (index === (currentIndex + 2) % cards.length) {
-                    card.classList.add('next');
+    // Contact Form Submission (Web3Forms)
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const statusEl = contactForm.querySelector('.form-status');
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
+
+            const formData = new FormData(contactForm);
+            // Replace YOUR_ACCESS_KEY with your Web3Forms access key from https://web3forms.com/
+            formData.append('access_key', 'YOUR_ACCESS_KEY');
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (statusEl) {
+                    statusEl.hidden = false;
+                    if (response.ok && result.success) {
+                        statusEl.className = 'form-status form-status--success';
+                        statusEl.textContent = 'Thanks for reaching out! Your message has been sent.';
+                        contactForm.reset();
+                    } else {
+                        statusEl.className = 'form-status form-status--error';
+                        statusEl.textContent = result.message || 'Could not send message. Please email anil.patelit8266@gmail.com directly.';
+                    }
                 }
-            });
-
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentIndex);
-            });
-        }
-
-        // Controls
-        const goNext = () => {
-            currentIndex = (currentIndex + 1) % cards.length;
-            updateCarousel();
-        };
-
-        const goPrev = () => {
-            currentIndex = (currentIndex - 1 + cards.length) % cards.length;
-            updateCarousel();
-        };
-
-        btnNext.addEventListener('click', goNext);
-        btnPrev.addEventListener('click', goPrev);
-
-        // Basic Drag/Swipe support
-        let startX = 0;
-        let isDragging = false;
-
-        carouselContainer.addEventListener('mousedown', e => {
-            isDragging = true;
-            startX = e.pageX;
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.hidden = false;
+                    statusEl.className = 'form-status form-status--error';
+                    statusEl.textContent = 'Network error. Please email anil.patelit8266@gmail.com directly.';
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+            }
         });
+    }
 
-        window.addEventListener('mouseup', e => {
-            if (!isDragging) return;
-            isDragging = false;
-            const diffX = e.pageX - startX;
-            if (diffX > 50) goPrev();
-            else if (diffX < -50) goNext();
+    // Copy Email to Clipboard
+    const copyEmailBtn = document.querySelector('.copy-email-btn');
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
+            const email = copyEmailBtn.getAttribute('data-email') || 'anil.patelit8266@gmail.com';
+            const labelEl = copyEmailBtn.querySelector('.copy-email-label');
+            try {
+                await navigator.clipboard.writeText(email);
+                if (labelEl) {
+                    labelEl.textContent = 'Copied!';
+                    setTimeout(() => { labelEl.textContent = 'Copy'; }, 2000);
+                }
+            } catch {
+                if (labelEl) {
+                    labelEl.textContent = 'Failed';
+                    setTimeout(() => { labelEl.textContent = 'Copy'; }, 2000);
+                }
+            }
         });
-
-        carouselContainer.addEventListener('touchstart', e => {
-            startX = e.touches[0].clientX;
-        });
-
-        carouselContainer.addEventListener('touchend', e => {
-            const diffX = e.changedTouches[0].clientX - startX;
-            if (diffX > 50) goPrev();
-            else if (diffX < -50) goNext();
-        });
-
-        // Initialize
-        updateCarousel();
     }
 });
 

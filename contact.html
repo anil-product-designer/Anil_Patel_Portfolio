@@ -4,14 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Anil Patel</title>
-    <meta name="description" content="Get in touch with Anil Patel for design collaboration or projects.">
+    <title>Contact — Anil Patel | Product Designer</title>
+    <meta name="description" content="Get in touch with Anil Patel for product design, AI SaaS workflows, or design system collaborations.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=3">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RRVRBRC9ZQ"></script>
 <script>
@@ -36,33 +37,11 @@
     <meta property="og:title" content="Anil Patel - Product Designer">
     <meta property="og:description" content="Anil Patel is a Product Designer working across SaaS, AI, and mobile products. View my portfolio and case studies.">
     <meta property="og:site_name" content="Anil Patel Portfolio">
+    <meta property="og:image" content="assets/images/7.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Anil Patel - Product Designer">
-    <meta name="twitter:description" content="Anil Patel is a Product Designer working across SaaS, AI, and mobile products. View my portfolio and case studies.">
-
-
-  <style>
-    @media (max-width: 900px) {
-      .hero-meta {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 16px !important;
-      }
-      .hero-meta-item {
-        flex: 1 1 calc(50% - 16px) !important;
-        min-width: 140px !important;
-        padding: 0 !important;
-        border: none !important;
-      }
-      .meta-card {
-        flex: 1 1 calc(50% - 16px) !important;
-        min-width: 140px !important;
-        /* Kept padding and border for .meta-card */
-        padding: 16px !important;
-        border: 1px solid var(--border) !important;
-      }
-    }
-  </style>
+    <meta name="twitter:title" content="Contact — Anil Patel | Product Designer">
+    <meta name="twitter:description" content="Get in touch with Anil Patel for product design, AI SaaS workflows, or design system collaborations.">
+    <meta name="twitter:image" content="assets/images/7.webp">
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -75,7 +54,10 @@
     <header class="header">
         <div class="container">
             <nav class="nav">
-                <a href="index.html" class="nav__logo">Anil Patel</a>
+                <a href="index.html" class="nav__logo-wrapper">
+                    <img src="assets/images/1.webp" alt="Anil Avatar" class="nav__logo-img" loading="lazy">
+                    <span class="nav__logo-text">Anil Patel</span>
+                </a>
 
                 <ul class="nav__links">
                     <li><a href="index.html" class="nav__link">Home</a></li>
@@ -83,11 +65,11 @@
                     <li><a href="about.html" class="nav__link">About</a></li>
                     <li><a href="contact.html" class="nav__link nav__link--active">Contact</a></li>
                     <li><a href="https://drive.google.com/file/d/1ReRErm6hQ9cAZ0nk1QtxlFRT3uEB3ERz/view?usp=sharing"
-                            class="nav__link" target="_blank">Resume</a></li>
+                            class="nav__link" target="_blank" rel="noopener noreferrer">View Resume</a></li>
                 </ul>
 
                 <div class="nav__actions">
-                    <a href="https://wa.me/918160333948" target="_blank" rel="noopener noreferrer" class="hire-me-pill">Hire Me</a>
+                    <a href="https://wa.me/918160333948" target="_blank" rel="noopener noreferrer" class="hire-me-pill">Let's Work Together</a>
 
                     <button class="menu-toggle" aria-label="Toggle Navigation">
                         <span></span>
@@ -113,12 +95,17 @@
                 <div class="contact-info">
                     <div class="info-group">
                         <h4>Location</h4>
-                        <p>Ahemdabad, Gujarat<br>India</p>
+                        <p>Ahmedabad, Gujarat<br>India</p>
                     </div>
 
                     <div class="info-group">
                         <h4>Email</h4>
-                        <p><a href="mailto:anil.patelit8266@gmail.com">anil.patelit8266@gmail.com</a></p>
+                        <p class="email-row">
+                            <a href="mailto:anil.patelit8266@gmail.com">anil.patelit8266@gmail.com</a>
+                            <button type="button" class="copy-email-btn" data-email="anil.patelit8266@gmail.com" aria-label="Copy email address">
+                                <span class="copy-email-label">Copy</span>
+                            </button>
+                        </p>
                     </div>
 
                     <div class="info-group">
@@ -131,12 +118,12 @@
                 <form class="contact-form">
                     <div class="form-group">
                         <label for="name">Name *</label>
-                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" placeholder="john@mail.com" required>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
                     </div>
 
                     <div class="form-group">
@@ -146,10 +133,11 @@
 
                     <div class="form-group">
                         <label for="message">Message *</label>
-                        <textarea id="message" name="message" placeholder="Message" rows="5" required></textarea>
+                        <textarea id="message" name="message" placeholder="Tell me about your project or what you'd like to discuss..." rows="5" required></textarea>
                     </div>
 
-                    <button type="submit" class="btn">Send now <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></button>
+                    <button type="submit" class="btn">Send Message <span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></button>
+                    <div class="form-status" hidden aria-live="polite"></div>
                 </form>
             </div>
         </div>
@@ -178,17 +166,17 @@
                 <div class="footer__social">
                     <h4 class="footer__nav-title">Connect</h4>
                     <nav class="footer__links">
-                        <a href="https://www.linkedin.com/in/anil-patel-28543024a" target="_blank">LinkedIn</a>
+                        <a href="https://www.linkedin.com/in/anil-patel-28543024a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="mailto:anil.patelit8266@gmail.com">Email</a>
                         <a href="https://drive.google.com/file/d/1ReRErm6hQ9cAZ0nk1QtxlFRT3uEB3ERz/view?usp=sharing"
-                            target="_blank">Resume</a>
+                            target="_blank" rel="noopener noreferrer">Resume</a>
                     </nav>
                 </div>
             </div>
 
             <div class="footer__bottom">
                 <span>&copy; 2026 Anil Patel. All rights reserved.</span>
-                <span>Designed with simplicity.</span>
+                <span>Designed &amp; built by Anil Patel.</span>
             </div>
         </div>
     </footer>

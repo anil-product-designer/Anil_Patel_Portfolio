@@ -4,16 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Anil Patel</title>
+    <title>Anil Patel — Product Designer</title>
     <meta name="description"
-        content="I am a Product Designer working on AI-driven SaaS platforms and digital products. My focus is simplifying complex workflows and structuring scalable systems.">
+        content="About Anil Patel — Product Designer shipping B2B SaaS, AI workflows, and scalable design systems across India, California, and Australia.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="assets/images/1.webp" as="image">
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="css/styles.css?v=3">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RRVRBRC9ZQ"></script>
 <script>
@@ -38,32 +39,14 @@
     <meta property="og:title" content="Anil Patel - Product Designer">
     <meta property="og:description" content="Anil Patel is a Product Designer working across SaaS, AI, and mobile products. View my portfolio and case studies.">
     <meta property="og:site_name" content="Anil Patel Portfolio">
+    <meta property="og:image" content="assets/images/7.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Anil Patel - Product Designer">
+    <meta name="twitter:title" content="Anil Patel — Product Designer">
     <meta name="twitter:description" content="Anil Patel is a Product Designer working across SaaS, AI, and mobile products. View my portfolio and case studies.">
+    <meta name="twitter:image" content="assets/images/7.webp">
 
 
   <style>
-    @media (max-width: 900px) {
-      .hero-meta {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 16px !important;
-      }
-      .hero-meta-item {
-        flex: 1 1 calc(50% - 16px) !important;
-        min-width: 140px !important;
-        padding: 0 !important;
-        border: none !important;
-      }
-      .meta-card {
-        flex: 1 1 calc(50% - 16px) !important;
-        min-width: 140px !important;
-        /* Kept padding and border for .meta-card */
-        padding: 16px !important;
-        border: 1px solid var(--border) !important;
-      }
-    }
     .globe-gallery-section {
       background-color: #020408;
       width: 100%;
@@ -89,7 +72,10 @@
     <header class="header">
         <div class="container">
             <nav class="nav">
-                <a href="index.html" class="nav__logo">Anil Patel</a>
+                <a href="index.html" class="nav__logo-wrapper">
+                    <img src="assets/images/1.webp" alt="Anil Avatar" class="nav__logo-img" loading="lazy">
+                    <span class="nav__logo-text">Anil Patel</span>
+                </a>
 
                 <ul class="nav__links">
                     <li><a href="index.html" class="nav__link">Home</a></li>
@@ -97,11 +83,11 @@
                     <li><a href="about.html" class="nav__link nav__link--active">About</a></li>
                     <li><a href="contact.html" class="nav__link">Contact</a></li>
                     <li><a href="https://drive.google.com/file/d/1ReRErm6hQ9cAZ0nk1QtxlFRT3uEB3ERz/view?usp=sharing"
-                            class="nav__link" target="_blank">Resume</a></li>
+                            class="nav__link" target="_blank" rel="noopener noreferrer">View Resume</a></li>
                 </ul>
 
                 <div class="nav__actions">
-                    <a href="https://wa.me/918160333948" target="_blank" rel="noopener noreferrer" class="hire-me-pill">Hire Me</a>
+                    <a href="https://wa.me/918160333948" target="_blank" rel="noopener noreferrer" class="hire-me-pill">Let's Work Together</a>
 
                     <button class="menu-toggle" aria-label="Toggle Navigation">
                         <span></span>
@@ -304,7 +290,7 @@
                     I’m a Product Designer working on <span class="highlight">AI-driven SaaS platforms</span> and digital products where complexity is usually the problem. My work focuses on <span class="highlight">simplifying workflows</span>, structuring scalable systems, and making advanced technology usable for real teams. I don’t just design interfaces — I think about how products behave, how decisions flow, and how <span class="highlight">trust is built</span> over time.
                 </p>
                 <p class="about-hero__body">
-                    I’ve worked across <span class="highlight">B2B SaaS</span>, B2C mobile apps, design systems, and client projects for startups and businesses in India, California, and Australia. Most of the products I’ve worked on started with the same situation: too many manual steps, unclear systems, or experiences people struggled to understand. My role has always been to bring <span class="highlight">structure to that chaos</span> and turn it into something people can actually use with confidence.
+                    I've shipped across <span class="highlight">B2B SaaS</span>, B2C mobile, design systems, and client work for startups in India, California, and Australia.
                 </p>
                 <p class="about-hero__body">
                     I collect good product experiences the way some people collect books. If I see a smooth interaction, a smart workflow, or a tiny detail that <span class="highlight">removes friction</span>, I remember it. Same with tools and plugins: I’m always searching for better ways to think, build, and collaborate. Good design usually hides in small decisions, and I enjoy noticing the things most people overlook.
@@ -451,9 +437,7 @@
                 </div>
                 <div class="specialization-card reveal--delay-2">
                     <h3>Design Systems and Scalable UI</h3>
-                    <p>I build design systems that make products faster to build, easier to maintain, and consistent
-                        across features. Using tokens, reusable components, and clear interaction patterns, I create
-                        foundations that support long-term product growth.</p>
+                    <p>I build design systems that let teams ship faster, maintain quality, and stay consistent at scale.</p>
                 </div>
                 <div class="specialization-card reveal--delay-3">
                     <h3>Workflow and Platform UX</h3>
@@ -477,9 +461,7 @@
                 </div>
                 <div class="work-style-card reveal--delay-2">
                     <h3>Cross-functional Collaboration</h3>
-                    <p>I work closely with engineers and product stakeholders throughout the design process. This helps
-                        ensure designs are practical, technically feasible, and aligned with product goals from the
-                        beginning.</p>
+                    <p>I treat engineers and PMs as partners from day one, not stakeholders I hand off to.</p>
                 </div>
                 <div class="work-style-card reveal--delay-3">
                     <h3>Clear Communication</h3>
@@ -511,14 +493,11 @@
     <!-- Contact CTA -->
     <section id="contact" class="contact-strip reveal">
         <div class="container">
-            <h2>
-                <p>Have a product challenge in mind?</p>
-                <p>Let’s talk.</p>
-            </h2>
+            <h2>Have a product challenge in mind?<br>Let’s talk.</h2>
             <div class="contact-strip__actions">
                 <a href="contact.html" class="btn">Contact Me</a>
                 <a href="https://www.linkedin.com/in/anil-patel-28543024a" class="btn btn--secondary"
-                    target="_blank">LinkedIn</a>
+                    target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
         </div>
     </section>
@@ -546,17 +525,17 @@
                 <div class="footer__social">
                     <h4 class="footer__nav-title">Connect</h4>
                     <nav class="footer__links">
-                        <a href="https://www.linkedin.com/in/anil-patel-28543024a" target="_blank">LinkedIn</a>
+                        <a href="https://www.linkedin.com/in/anil-patel-28543024a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="mailto:anil.patelit8266@gmail.com">Email</a>
                         <a href="https://drive.google.com/file/d/1ReRErm6hQ9cAZ0nk1QtxlFRT3uEB3ERz/view?usp=sharing"
-                            target="_blank">Resume</a>
+                            target="_blank" rel="noopener noreferrer">Resume</a>
                     </nav>
                 </div>
             </div>
 
             <div class="footer__bottom">
                 <span>&copy; 2026 Anil Patel. All rights reserved.</span>
-                <span>Designed with <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>️ & simplicity.</span>
+                <span>Designed &amp; built by Anil Patel.</span>
             </div>
         </div>
     </footer>

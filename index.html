@@ -4,16 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anil Patel - Product Designer</title>
+    <title>Anil Patel — Product Designer</title>
     <meta name="description"
         content="Product Designer working across SaaS, AI, and mobile products, focused on simplifying workflows and building reliable user experiences.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="assets/images/7.webp" as="image">
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=2">
+    <link rel="stylesheet" href="css/styles.css?v=3">
     <link rel="stylesheet" href="css/visualizer-styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/tool-stack-styles.css">
@@ -44,10 +45,12 @@
     <meta property="og:description"
         content="Anil Patel is a Product Designer working across SaaS, AI, and mobile products. View my portfolio and case studies.">
     <meta property="og:site_name" content="Anil Patel Portfolio">
+    <meta property="og:image" content="assets/images/7.webp">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Anil Patel - Product Designer">
+    <meta name="twitter:title" content="Anil Patel — Product Designer">
     <meta name="twitter:description"
         content="Anil Patel is a Product Designer working across SaaS, AI, and mobile products. View my portfolio and case studies.">
+    <meta name="twitter:image" content="assets/images/7.webp">
 
 
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -70,12 +73,12 @@
                     <li><a href="#about" class="nav__link">About</a></li>
                     <li><a href="contact.html" class="nav__link">Contact</a></li>
                     <li><a href="https://drive.google.com/file/d/1ReRErm6hQ9cAZ0nk1QtxlFRT3uEB3ERz/view?usp=sharing"
-                            class="nav__link" target="_blank">Resume</a></li>
+                            class="nav__link" target="_blank" rel="noopener noreferrer">View Resume</a></li>
                 </ul>
 
                 <div class="nav__actions">
                     <a href="https://wa.me/918160333948" target="_blank" rel="noopener noreferrer"
-                        class="hire-me-pill">Hire Me</a>
+                        class="hire-me-pill">Let's Work Together</a>
 
                     <button class="menu-toggle" aria-label="Toggle Navigation">
                         <span></span>
@@ -92,16 +95,13 @@
 
         <div class="container grid">
             <div class="hero__content">
-                <p class="hero__intro reveal"
-                    style="font-size: 1.125rem; font-weight: 500; margin-bottom: 0.75rem; color: var(--text-muted, #888);">
-                    Hi, I'm Anil <span class="wave-icon"
-                        style="display: inline-block; transform-origin: 70% 70%; color: #fbbf24; margin-left: 4px; vertical-align: middle;"><i
-                            data-lucide="hand" style="width: 20px; height: 20px; vertical-align: middle;"></i></span>
-                </p>
                 <h1 class="hero__headline reveal">
                     <span class="dim">I design complex products</span><br>
                     <span class="bright">that feel simple to use.</span>
                 </h1>
+                <p class="hero__subheadline reveal" data-reveal-delay="1">
+                    Product Designer with 1.5+ years shipping B2B SaaS, AI workflows, and scalable design systems—from 0-to-1 discovery to interactive prototypes.
+                </p>
 
                 <div class="hero__tags reveal" data-reveal-delay="1.5">
                     <span class="hero__tag">PRODUCT DESIGN</span>
@@ -112,8 +112,8 @@
                     <span class="hero__tag">PRODUCT STRATEGY</span>
                 </div>
                 <div class="hero__cta reveal" data-reveal-delay="2">
-                    <a href="#work" class="btn">View Work</a>
-                    <a href="contact.html" class="btn btn--secondary">Contact Me</a>
+                    <a href="#work" class="btn">See My Work</a>
+                    <a href="contact.html" class="btn btn--secondary">Get In Touch</a>
                 </div>
                 <div class="hero__scroll-indicator">
                 </div>
@@ -130,19 +130,19 @@
             <div class="summary__stats">
                 <div class="stat-item">
                     <span class="stat-num"><span class="counter" data-target="2">0</span>+</span>
-                    <span class="stat-label">Years Exp</span>
+                    <span class="stat-label">Years Experience</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-num"><span class="counter" data-target="3">0</span></span>
-                    <span class="stat-label">AI Platforms</span>
+                    <span class="stat-label">AI Tools Shipped</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-num"><span class="counter" data-target="181">0</span></span>
-                    <span class="stat-label">System Tokens</span>
+                    <span class="stat-label">Design Tokens</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-num"><span class="counter" data-target="20">0</span>+</span>
-                    <span class="stat-label">Projects</span>
+                    <span class="stat-label">Projects Delivered</span>
                 </div>
             </div>
         </div>
@@ -157,15 +157,15 @@
                         breaks</span>, what the edge cases are, and whether the developer can actually build what I am
                     handing off.</p>
                 <p>My process <span class="highlight">does not stop at Figma</span>. I use AI to pressure test flows,
-                    catch edge cases I missed, and <span class="highlight">vibe code working prototypes</span> to
-                    validate ideas before they go to development. I built this entire portfolio that way.</p>
+                    catch edge cases I missed, and <span class="highlight">rapidly build interactive code prototypes</span> to
+                    validate ideas before they reach development. I built this entire portfolio that way.</p>
                 <p>I work well alone and I work well in teams. At <span class="highlight">Zenisth</span> I was the only
                     designer. At <span class="highlight">Zidio</span> I worked under mentorship. I know the difference
                     between owning a problem and learning from someone who has solved it before. The best design
                     decision I ever made was not a visual one. It was asking <span class="highlight">what happens when
                         this goes wrong</span> before anyone else thought to.</p>
                 <div style="margin-top: 24px;">
-                    <a href="about.html" class="btn btn--secondary">More About Me &nbsp; <svg
+                    <a href="about.html" class="btn btn--secondary">Read My Full Story &nbsp; <svg
                             xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -191,7 +191,7 @@
                         <img src="assets/images/Design System.jpg" alt="Zenisth Design System" class="work-card__image"
                             loading="lazy">
                         <div class="work-card__overlay">
-                            <span class="work-card__cta">View Case Study <svg xmlns="http://www.w3.org/2000/svg"
+                            <span class="work-card__cta">Read Case Study <svg xmlns="http://www.w3.org/2000/svg"
                                     width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -205,8 +205,7 @@
                             <span class="work-card__tag">Design System</span>
                         </div>
                         <h3 class="work-card__title">Zenisth Design System</h3>
-                        <p class="work-card__desc">Design foundation for a multi-tool AI SaaS ecosystem built entirely
-                            from scratch, establishing token architecture and component systems.</p>
+                        <p class="work-card__desc">Built the design foundation for a multi-tool AI SaaS ecosystem from zero — token architecture, component systems, and interaction guidelines.</p>
                     </div>
                 </a>
 
@@ -215,7 +214,7 @@
                         <img src="assets/images/Zenisth Transify.jpg" alt="Zenisth Transify" class="work-card__image"
                             loading="lazy">
                         <div class="work-card__overlay">
-                            <span class="work-card__cta">View Case Study <svg xmlns="http://www.w3.org/2000/svg"
+                            <span class="work-card__cta">Read Case Study <svg xmlns="http://www.w3.org/2000/svg"
                                     width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -229,8 +228,7 @@
                             <span class="work-card__tag">B2B SaaS · V1 Launched</span>
                         </div>
                         <h3 class="work-card__title">Zenisth Transify</h3>
-                        <p class="work-card__desc">AI document translation workflow with reusable tag-based system and
-                            credit-based processing.</p>
+                        <p class="work-card__desc">Designed an AI document translation tool with a reusable tag system and credit-based processing model.</p>
                     </div>
                 </a>
 
@@ -239,7 +237,7 @@
                         <img src="assets/images/Zenisth IDP.jpg" alt="Zenisth IDP" class="work-card__image"
                             loading="lazy">
                         <div class="work-card__overlay">
-                            <span class="work-card__cta">View Case Study <svg xmlns="http://www.w3.org/2000/svg"
+                            <span class="work-card__cta">Read Case Study <svg xmlns="http://www.w3.org/2000/svg"
                                     width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -253,8 +251,7 @@
                             <span class="work-card__tag">B2B SaaS · V1 Launched</span>
                         </div>
                         <h3 class="work-card__title">Zenisth IDP</h3>
-                        <p class="work-card__desc">AI document extraction platform designed for structured data
-                            workflows and batch processing.</p>
+                        <p class="work-card__desc">Designed the end-to-end experience for an AI document extraction platform — structured data flows and batch processing at scale.</p>
                     </div>
                 </a>
 
@@ -262,7 +259,7 @@
                     <div class="work-card__image-wrap">
                         <img src="assets/images/6.webp" alt="TrailTribe App" class="work-card__image" loading="lazy">
                         <div class="work-card__overlay">
-                            <span class="work-card__cta">View Case Study <svg xmlns="http://www.w3.org/2000/svg"
+                            <span class="work-card__cta">Read Case Study <svg xmlns="http://www.w3.org/2000/svg"
                                     width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -276,8 +273,7 @@
                             <span class="work-card__tag">Mobile · Personal Project</span>
                         </div>
                         <h3 class="work-card__title">TrailTribe App</h3>
-                        <p class="work-card__desc">Community-driven trekking platform designed end-to-end, focusing on
-                            trust, discovery, and participation.</p>
+                        <p class="work-card__desc">End-to-end design for a community trekking app — built around trust signals, discovery flows, and group participation.</p>
                     </div>
                 </a>
 
@@ -285,7 +281,7 @@
                     <div class="work-card__image-wrap">
                         <img src="assets/images/8.webp" alt="Rumble Rewards" class="work-card__image" loading="lazy">
                         <div class="work-card__overlay">
-                            <span class="work-card__cta">View Case Study <svg xmlns="http://www.w3.org/2000/svg"
+                            <span class="work-card__cta">Read Case Study <svg xmlns="http://www.w3.org/2000/svg"
                                     width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -299,8 +295,7 @@
                             <span class="work-card__tag">Fintech · Pre Launch</span>
                         </div>
                         <h3 class="work-card__title">Rumble Rewards</h3>
-                        <p class="work-card__desc">Mobile app store conversion design for a rent rewards fintech product
-                            (Play Store UX).</p>
+                        <p class="work-card__desc">Redesigned Play Store screenshots for a rent rewards fintech app to improve store conversion and first impressions.</p>
                     </div>
                 </a>
 
@@ -333,8 +328,8 @@
                         points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
                     </polygon>
                 </svg> Design · Build · Ship · Repeat</p>
-            <h1>My Tool Stack</h1>
-            <p class="hero-sub">// the exact tools powering every project</p>
+            <h2>My Tool Stack</h2>
+            <p class="hero-sub">The exact tools behind every project.</p>
         </header>
 
         <div class="divider"></div>
@@ -353,7 +348,7 @@
             <div class="tools-grid" id="grid-design"></div>
 
             <br><br>
-            <p class="section-label" style="margin-top:40px"><span>Code and No-Code Tools</span></p>
+            <p class="section-label" style="margin-top:40px"><span>Build & No-Code Tools</span></p>
             <div class="tools-grid" id="grid-build"></div>
 
         </div>
@@ -364,9 +359,8 @@
     <section class="philosophy reveal">
         <div class="container grid">
             <div class="philosophy__content">
-                <p class="philosophy__text">I design for clarity, consistency, and predictable behavior in complex
-                    products. My goal is to remove confusion, not add to it, and make powerful systems feel simple,
-                    reliable, and easy to trust.
+                <p class="philosophy__text">I design for clarity, consistency, and predictable behavior. My goal is
+                    simple: take complex systems and make them feel like they were always meant to be this easy.
                 </p>
             </div>
         </div>
@@ -375,14 +369,11 @@
     <!-- Contact Strip -->
     <section class="contact-strip reveal">
         <div class="container">
-            <h2>
-                <p>Have a product challenge in mind?</p>
-                <p>Let’s talk.</p>
-            </h2>
+            <h2>Building something complex?<br>Let's figure it out together.</h2>
             <div class="contact-strip__actions">
-                <a href="contact.html" class="btn">Contact Me</a>
+                <a href="contact.html" class="btn">Start a Conversation</a>
                 <a href="https://www.linkedin.com/in/anil-patel-28543024a" class="btn btn--secondary"
-                    target="_blank">LinkedIn</a>
+                    target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
             </div>
         </div>
     </section>
@@ -410,23 +401,17 @@
                 <div class="footer__social">
                     <h4 class="footer__nav-title">Connect</h4>
                     <nav class="footer__links">
-                        <a href="https://www.linkedin.com/in/anil-patel-28543024a" target="_blank">LinkedIn</a>
+                        <a href="https://www.linkedin.com/in/anil-patel-28543024a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="mailto:anil.patelit8266@gmail.com">Email</a>
                         <a href="https://drive.google.com/file/d/1ReRErm6hQ9cAZ0nk1QtxlFRT3uEB3ERz/view?usp=sharing"
-                            target="_blank">Resume</a>
+                            target="_blank" rel="noopener noreferrer">Resume</a>
                     </nav>
                 </div>
             </div>
 
             <div class="footer__bottom">
                 <span>&copy; 2026 Anil Patel. All rights reserved.</span>
-                <span>Designed with <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path
-                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
-                        </path>
-                    </svg>️ & simplicity.</span>
+                <span>Designed &amp; built by Anil Patel.</span>
             </div>
         </div>
     </footer>

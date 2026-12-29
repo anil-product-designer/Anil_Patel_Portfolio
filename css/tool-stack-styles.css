@@ -41,12 +41,12 @@
   animation: fadeUp .6s .2s forwards;
 }
 
-.tool-hero h1 {
+.tool-hero h2 {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: clamp(52px, 10vw, 100px);
+  font-size: clamp(32px, 4.5vw, 52px);
   font-weight: 800;
-  line-height: .95;
-  letter-spacing: -3px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   background: linear-gradient(135deg, var(--text) 30%, var(--violet-bright) 60%, var(--accent-indigo) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

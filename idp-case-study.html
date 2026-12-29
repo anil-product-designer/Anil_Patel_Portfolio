@@ -12,15 +12,35 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=3">
-
   <style>
     /* Local override for IDP brand colors */
     :root {
+      --bg: #0a0a0f;
+      --bg2: #10101a;
+      --bg3: #16162a;
+      --violet: #7c3aed;
+      --violet-bright: #a855f7;
+      --violet-dim: #4c1d95;
+      --violet-glow: rgba(124, 58, 237, 0.15);
+      --text: #f1f0ff;
+      --text-muted: #8884a8;
+      --text-dim: #4e4c6b;
+      --line: rgba(124, 58, 237, 0.18);
       --teal: #0891b2;
       --teal-bright: #22d3ee;
       --teal-dim: #164e63;
       --teal-glow: rgba(8, 145, 178, 0.14);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal--visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     *,

@@ -156,12 +156,14 @@ const allNames = [
 ];
 const doubled = [...allNames, ...allNames];
 const marquee = document.getElementById('marquee');
-doubled.forEach(name => {
-  const item = document.createElement('div');
-  item.className = 'marquee-item';
-  item.innerHTML = `<span class="dot"></span>${name}`;
-  marquee.appendChild(item);
-});
+if (marquee) {
+  doubled.forEach(name => {
+    const item = document.createElement('div');
+    item.className = 'marquee-item';
+    item.innerHTML = `<span class="dot"></span>${name}`;
+    marquee.appendChild(item);
+  });
+}
 
 // ─── Card builder ────────────────────────────────────────────────
 function buildCards(containerId, list) {

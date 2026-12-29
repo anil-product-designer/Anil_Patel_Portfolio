@@ -1833,17 +1833,29 @@ ul {
   }
 
   /* ─ Nav ─ */
+  .nav__logo-text {
+    display: none;
+  }
+
+  .nav__logo-wrapper {
+    position: relative;
+    z-index: 1001;
+  }
+
   .nav__links {
     display: none;
     flex-direction: column;
-    position: absolute;
-    top: 60px;
-    left: 0;
-    width: 100%;
-    background-color: var(--bg);
-    padding: 24px var(--margin-mobile);
-    border-bottom: 1px solid var(--line);
-    gap: 24px;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 10, 15, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 32px var(--margin-mobile);
+    gap: 28px;
     z-index: 999;
   }
 
@@ -1853,6 +1865,8 @@ ul {
 
   .menu-toggle {
     display: flex;
+    position: relative;
+    z-index: 1001;
   }
 
   .header {

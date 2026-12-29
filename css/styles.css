@@ -286,11 +286,11 @@ ul {
 }
 
 .nav__logo-img {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   object-fit: cover;
-  border: 1.5px solid var(--violet-bright);
+  border: none;
 }
 
 .nav__logo-text {

@@ -218,16 +218,61 @@ document.addEventListener('DOMContentLoaded', () => {
                 submitBtn.textContent = 'Sending...';
             }
 
-            const formData = new FormData(contactForm);
-            formData.append('_subject', `New Portfolio Inquiry from ${name || 'Visitor'}`);
-            formData.append('_template', 'table');
-            formData.append('_captcha', 'false');
+            const payload = {
+                name,
+                email,
+                company,
+                message,
+                _subject: `New Portfolio Inquiry from ${name || 'Visitor'}`,
+                _template: 'table',
+                _captcha: 'false'
+            };
+
+            const mailtoUrl = `mailto:anil.patelit8266@gmail.com?subject=${encodeURIComponent(`Portfolio Inquiry from ${name || 'Visitor'}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany/Project: ${company}\n\nMessage:\n${message}`)}`;
+            const waUrl = `https://wa.me/918160333948?text=${encodeURIComponent(`Hi Anil,\nName: ${name}\nEmail: ${email}\nCompany/Project: ${company}\nMessage: ${message}`)}`;
+
+            const showFallback = (reason) => {
+                if (!statusEl) return;
+                statusEl.hidden = false;
+                statusEl.textContent = '';
+                statusEl.className = 'form-status form-status--error';
+
+                const heading = document.createElement('strong');
+                heading.textContent = reason;
+                const info = document.createElement('p');
+                info.style.marginTop = '6px';
+                info.textContent = `From: ${name} (${email}) — choose a direct option below to send immediately:`;
+
+                const actions = document.createElement('div');
+                actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;';
+
+                const mailLink = document.createElement('a');
+                mailLink.href = mailtoUrl;
+                mailLink.className = 'btn';
+                mailLink.textContent = 'Open in Email App';
+
+                const waLink = document.createElement('a');
+                waLink.href = waUrl;
+                waLink.target = '_blank';
+                waLink.rel = 'noopener noreferrer';
+                waLink.className = 'btn btn--secondary';
+                waLink.textContent = 'Send via WhatsApp';
+
+                actions.appendChild(mailLink);
+                actions.appendChild(waLink);
+                statusEl.appendChild(heading);
+                statusEl.appendChild(info);
+                statusEl.appendChild(actions);
+            };
 
             try {
                 const response = await fetch('https://formsubmit.co/ajax/anil.patelit8266@gmail.com', {
                     method: 'POST',
-                    headers: { 'Accept': 'application/json' },
-                    body: formData
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
                 });
                 const result = await response.json();
 
@@ -249,16 +294,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         statusEl.appendChild(msgLine);
                         contactForm.reset();
                     } else {
-                        statusEl.className = 'form-status form-status--error';
-                        statusEl.textContent = result.message || 'Could not send right now. Please use the WhatsApp button or email anil.patelit8266@gmail.com directly.';
+                        showFallback(result.message || 'Form service needs activation or is unavailable.');
                     }
                 }
             } catch (err) {
-                if (statusEl) {
-                    statusEl.hidden = false;
-                    statusEl.className = 'form-status form-status--error';
-                    statusEl.textContent = 'Network error. Please use the WhatsApp button or email anil.patelit8266@gmail.com directly.';
-                }
+                showFallback('Direct form delivery was blocked by network/browser settings.');
+                window.location.href = mailtoUrl;
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;

@@ -864,7 +864,7 @@ ul {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  text-align: left;
   gap: 16px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -2302,7 +2302,7 @@ ul {
 
 /* Staggered Text Reveal Animations */
 .reveal-text {
-  display: block !important; /* Force block to prevent flex from treating text nodes as items */
+  display: block;
 }
 
 .reveal-text-word {
@@ -2529,4 +2529,16 @@ button,
 .hero__tag-sep {
   color: var(--violet-bright);
   opacity: 0.6;
+}
+/* Vary Specialization Grid (avoid repetitive 3-equal-column row) */
+@media (min-width: 1025px) {
+  .specialization__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .specialization__grid .specialization-card:first-child {
+    grid-column: span 2;
+  }
+  .specialization__grid .specialization-card {
+    grid-column: span 1;
+  }
 }

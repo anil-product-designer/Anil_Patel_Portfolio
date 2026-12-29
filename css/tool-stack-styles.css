@@ -303,3 +303,9 @@
     box-shadow: 0 10px 40px rgba(0,0,0,0.1), 0 0 30px var(--violet-glow);
   }
 }
+.tool-hero .hero-label,
+.tool-hero .hero-sub {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}

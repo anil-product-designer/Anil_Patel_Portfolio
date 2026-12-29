@@ -81,40 +81,48 @@ document.addEventListener('DOMContentLoaded', () => {
     const revealElements = document.querySelectorAll('.reveal, .reveal-text');
     revealElements.forEach(el => revealObserver.observe(el));
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // Counter Animation
     const counters = document.querySelectorAll('.counter');
-    const animationDuration = 2000; // Total animation time in ms
+    const animationDuration = 1000; // ~1s animation time in ms
     const frameDuration = 1000 / 60; // 60fps
     const totalFrames = Math.round(animationDuration / frameDuration);
 
-    const counterObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const counter = entry.target;
-                const target = +counter.getAttribute('data-target');
-                let frame = 0;
-
-                const countTo = () => {
-                    frame++;
-                    // EaseOutQuad function for smooth deceleration
-                    const progress = frame / totalFrames;
-                    const currentCount = Math.round(target * (1 - Math.pow(1 - progress, 3)));
-
-                    if (frame < totalFrames) {
-                        counter.innerText = currentCount;
-                        requestAnimationFrame(countTo);
-                    } else {
-                        counter.innerText = target;
-                    }
-                };
-                
-                countTo();
-                observer.unobserve(counter);
-            }
+    if (prefersReducedMotion) {
+        counters.forEach(counter => {
+            counter.innerText = counter.getAttribute('data-target') || counter.innerText;
         });
-    }, { threshold: 0.5 });
+    } else {
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    let frame = 0;
+                    counter.innerText = '0';
 
-    counters.forEach(counter => counterObserver.observe(counter));
+                    const countTo = () => {
+                        frame++;
+                        const progress = frame / totalFrames;
+                        const currentCount = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+
+                        if (frame < totalFrames) {
+                            counter.innerText = currentCount;
+                            requestAnimationFrame(countTo);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+
+                    countTo();
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+    }
 
     // Testimonial Carousel
     const TESTIMONIAL_DATA = [

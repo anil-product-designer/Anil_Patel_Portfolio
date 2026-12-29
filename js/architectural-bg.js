@@ -152,7 +152,9 @@ document.addEventListener('DOMContentLoaded', () => {
         drawGrid();
         drawShapes();
 
-        requestAnimationFrame(animate);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            requestAnimationFrame(animate);
+        }
     }
 
     requestAnimationFrame(animate);

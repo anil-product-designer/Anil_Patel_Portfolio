@@ -1,3 +1,10 @@
+:root {
+  --t-press: 120ms;
+  --t-ui: 200ms;
+  --t-reveal: 500ms;
+  --ease-out: cubic-bezier(.23,1,.32,1);
+}
+
 /* ==========================================================================
    Portfolio Case Study Shared Design Style (css/case-study-shared.css)
    Unified typography, spacing, and shared component rules across all 5
@@ -139,7 +146,7 @@
   border-radius: 12px;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  transition: transform var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), background-color var(--t-ui) var(--ease-out);
 }
 
 .nav-project-label {
@@ -255,5 +262,17 @@ button,
   }
   .nav-project-card {
     padding: 24px;
+  }
+}
+
+button:active,
+.nav-project-card:active {
+  transform: scale(0.97);
+  transition: transform var(--t-press) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .nav-project-card:hover {
+    transform: translateY(-4px);
   }
 }

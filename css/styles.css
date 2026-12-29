@@ -57,6 +57,10 @@
   --margin-tablet: 48px;
   --margin-mobile: 24px;
   --gutter: 24px;
+  --t-press: 120ms;
+  --t-ui: 200ms;
+  --t-reveal: 500ms;
+  --ease-out: cubic-bezier(.23,1,.32,1);
 
   /* Spacing Scale */
   --space-4: 4px;
@@ -144,7 +148,7 @@ body > * {
 a {
   text-decoration: none;
   color: inherit;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: color var(--t-ui) var(--ease-out), background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out);
 }
 
 ul {
@@ -207,7 +211,7 @@ ul {
   text-transform: uppercase;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: color var(--t-ui) var(--ease-out), background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out);
 }
 
 .btn:hover {
@@ -278,7 +282,7 @@ ul {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--t-ui) var(--ease-out);
 }
 
 .nav__logo-wrapper:hover {
@@ -343,7 +347,7 @@ ul {
   border-radius: 9999px; /* Pill shape */
   font-weight: 500;
   font-size: 0.875rem;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: color var(--t-ui) var(--ease-out), background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out);
   border: 1px solid rgba(168, 85, 247, 0.45);
   gap: 6px;
 }
@@ -383,7 +387,7 @@ ul {
   width: 22px;
   height: 2px;
   background-color: var(--text);
-  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out, background-color 0.3s ease-in-out;
+  transition: transform var(--t-ui) var(--ease-out)-in-out, opacity var(--t-ui) var(--ease-out)-in-out, background-color var(--t-ui) var(--ease-out)-in-out;
   border-radius: 2px;
 }
 
@@ -546,7 +550,7 @@ ul {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--line);
   border-radius: 16px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: transform var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out);
 }
 
 .stat-item:hover {
@@ -706,7 +710,7 @@ ul {
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out);
 }
 
 .work-card:hover {
@@ -745,7 +749,7 @@ ul {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--t-ui) var(--ease-out);
 }
 
 .work-card:hover .work-card__overlay {
@@ -803,7 +807,7 @@ ul {
   font-weight: 700;
   font-size: 1.125rem;
   color: var(--text);
-  transition: color 0.2s ease;
+  transition: color var(--t-ui) var(--ease-out);
   line-height: 1.3;
 }
 
@@ -866,7 +870,7 @@ ul {
   align-items: center;
   text-align: left;
   gap: 16px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform var(--t-ui) var(--ease-out), box-shadow var(--t-ui) var(--ease-out);
 }
 
 .testimonial-card:hover {
@@ -1044,7 +1048,7 @@ ul {
 
 .info-group p a {
   color: var(--text-muted);
-  transition: color 0.2s ease;
+  transition: color var(--t-ui) var(--ease-out);
 }
 
 .info-group p a:hover {
@@ -1083,7 +1087,7 @@ ul {
   font-size: 14px;
   color: var(--text);
   outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color var(--t-ui) var(--ease-out), background var(--t-ui) var(--ease-out);
 }
 
 .form-group input::placeholder,
@@ -1329,7 +1333,8 @@ ul {
   display: flex;
   gap: var(--gutter);
   width: max-content;
-  animation: scrollMarquee 25s linear infinite;
+  animation: none;
+  overflow-x: auto;
 }
 
 .photo-grid:hover {
@@ -1430,7 +1435,7 @@ ul {
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--bg);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out);
   position: relative;
   overflow: hidden;
 }
@@ -1443,7 +1448,7 @@ ul {
   width: 3px;
   height: 0;
   background: var(--violet);
-  transition: height 0.3s ease;
+  transition: height var(--t-ui) var(--ease-out);
   border-radius: 0 2px 2px 0;
 }
 
@@ -2242,8 +2247,8 @@ ul {
 .reveal {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity var(--t-reveal) var(--ease-out),
+    transform var(--t-reveal) var(--ease-out);
   will-change: opacity, transform;
 }
 
@@ -2279,8 +2284,8 @@ ul {
 .btn,
 .nav-project-card {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 0.3s ease,
-    border-color 0.3s ease,
+    background-color var(--t-ui) var(--ease-out),
+    border-color var(--t-ui) var(--ease-out),
     box-shadow 0.4s ease;
 }
 
@@ -2314,7 +2319,7 @@ ul {
 .reveal-text-word span {
   display: inline-block;
   transform: translateY(110%);
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform var(--t-reveal) var(--ease-out);
   will-change: transform;
 }
 
@@ -2393,7 +2398,7 @@ a svg {
   border: 1px solid rgba(124, 58, 237, 0.35);
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out);
 }
 
 .copy-email-btn:hover {
@@ -2498,7 +2503,7 @@ button,
   border: 1px solid var(--line);
   border-radius: 999px;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out), background-color var(--t-ui) var(--ease-out);
 }
 
 .marquee-pause-btn:hover {
@@ -2543,3 +2548,35 @@ button,
   }
 }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Motion Polish: Press scale, Focus matching Hover, and Pointer-only Hover Lifts */
+.btn:active,
+.hire-me-pill:active,
+.copy-email-btn:active,
+.marquee-pause-btn:active {
+  transform: scale(0.97);
+  transition: transform var(--t-press) var(--ease-out);
+}
+
+.btn:focus-visible {
+  background-color: var(--violet-bright);
+  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.15);
+}
+
+.btn--secondary:focus-visible,
+.hire-me-pill:focus-visible {
+  border-color: var(--violet-bright);
+  color: var(--violet-bright);
+}
+
+@media (hover: none) {
+  .btn:hover,
+  .work-card:hover,
+  .project-card:hover,
+  .nav-project-card:hover,
+  .metric-card:hover,
+  .stat-item:hover,
+  .specialization-card:hover {
+    transform: none;
+  }
+}

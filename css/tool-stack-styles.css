@@ -139,15 +139,9 @@
   border-radius: inherit;
 }
 
-.tool-card:hover {
-  transform: translateY(-6px) scale(1.03);
-  border-color: var(--violet-bright);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px var(--violet-glow);
-}
 
-.light-mode .tool-card:hover {
-  box-shadow: 0 10px 40px rgba(0,0,0,0.1), 0 0 30px var(--violet-glow);
-}
+
+.light-mode 
 
 .tool-card:hover::before { opacity: 1; }
 
@@ -223,7 +217,9 @@
   display: flex;
   gap: 60px;
   white-space: nowrap;
-  animation: marquee 28s linear infinite;
+  animation: none;
+  overflow-x: auto;
+  padding: 0 24px;
 }
 
 .marquee-section:hover .marquee-track {
@@ -255,24 +251,24 @@
 }
 
 /* ─── stagger delays ─── */
-.tool-card:nth-child(1)  { transition-delay: 0.00s; }
-.tool-card:nth-child(2)  { transition-delay: 0.04s; }
-.tool-card:nth-child(3)  { transition-delay: 0.08s; }
-.tool-card:nth-child(4)  { transition-delay: 0.12s; }
-.tool-card:nth-child(5)  { transition-delay: 0.16s; }
-.tool-card:nth-child(6)  { transition-delay: 0.20s; }
-.tool-card:nth-child(7)  { transition-delay: 0.24s; }
-.tool-card:nth-child(8)  { transition-delay: 0.28s; }
-.tool-card:nth-child(9)  { transition-delay: 0.32s; }
-.tool-card:nth-child(10) { transition-delay: 0.36s; }
-.tool-card:nth-child(11) { transition-delay: 0.40s; }
-.tool-card:nth-child(12) { transition-delay: 0.44s; }
-.tool-card:nth-child(13) { transition-delay: 0.48s; }
-.tool-card:nth-child(14) { transition-delay: 0.52s; }
-.tool-card:nth-child(15) { transition-delay: 0.56s; }
-.tool-card:nth-child(16) { transition-delay: 0.60s; }
-.tool-card:nth-child(17) { transition-delay: 0.64s; }
-.tool-card:nth-child(18) { transition-delay: 0.68s; }
+.tool-card:not(:hover):nth-child(1) { transition-delay: 0.00s; }
+.tool-card:not(:hover):nth-child(2) { transition-delay: 0.04s; }
+.tool-card:not(:hover):nth-child(3) { transition-delay: 0.08s; }
+.tool-card:not(:hover):nth-child(4) { transition-delay: 0.12s; }
+.tool-card:not(:hover):nth-child(5) { transition-delay: 0.16s; }
+.tool-card:not(:hover):nth-child(6) { transition-delay: 0.20s; }
+.tool-card:not(:hover):nth-child(7) { transition-delay: 0.24s; }
+.tool-card:not(:hover):nth-child(8) { transition-delay: 0.28s; }
+.tool-card:not(:hover):nth-child(9) { transition-delay: 0.32s; }
+.tool-card:not(:hover):nth-child(10) { transition-delay: 0.36s; }
+.tool-card:not(:hover):nth-child(11) { transition-delay: 0.40s; }
+.tool-card:not(:hover):nth-child(12) { transition-delay: 0.44s; }
+.tool-card:not(:hover):nth-child(13) { transition-delay: 0.48s; }
+.tool-card:not(:hover):nth-child(14) { transition-delay: 0.52s; }
+.tool-card:not(:hover):nth-child(15) { transition-delay: 0.56s; }
+.tool-card:not(:hover):nth-child(16) { transition-delay: 0.60s; }
+.tool-card:not(:hover):nth-child(17) { transition-delay: 0.64s; }
+.tool-card:not(:hover):nth-child(18) { transition-delay: 0.68s; }
 
 /* card transition override for animation */
 .tool-card {
@@ -284,6 +280,26 @@
     background-color 0.4s ease;
 }
 
-.tool-card.visible:hover {
-  transform: translateY(-6px) scale(1.03) !important;
+
+
+.tool-card {
+  transition:
+    opacity var(--t-reveal, 500ms) var(--ease-out, cubic-bezier(.23,1,.32,1)),
+    transform var(--t-reveal, 500ms) var(--ease-out, cubic-bezier(.23,1,.32,1)),
+    border-color var(--t-ui, 200ms) var(--ease-out, cubic-bezier(.23,1,.32,1)),
+    box-shadow var(--t-ui, 200ms) var(--ease-out, cubic-bezier(.23,1,.32,1)),
+    background-color var(--t-ui, 200ms) var(--ease-out, cubic-bezier(.23,1,.32,1));
+}
+
+@media (hover: hover) {
+  .tool-card:hover,
+  .tool-card.visible:hover {
+    transition-delay: 0s;
+    transform: translateY(-6px) scale(1.03);
+    border-color: var(--violet-bright);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px var(--violet-glow);
+  }
+  .light-mode .tool-card:hover {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1), 0 0 30px var(--violet-glow);
+  }
 }

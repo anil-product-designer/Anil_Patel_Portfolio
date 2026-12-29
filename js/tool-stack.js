@@ -30,7 +30,7 @@ const tools = {
       name: 'Whimsical',
       tag: 'Diagrams',
       color: '#7C5CFC',
-      icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      icon: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="48" height="48" rx="12" fill="#7C5CFC" opacity=".15"/>
         <path d="M14 24 Q19 14 24 24 Q29 34 34 24" stroke="#7C5CFC" stroke-width="3" stroke-linecap="round" fill="none"/>
         <circle cx="14" cy="24" r="3" fill="#7C5CFC"/>
@@ -41,7 +41,7 @@ const tools = {
       name: 'Napkin',
       tag: 'Visuals',
       color: '#F59E0B',
-      icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      icon: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="48" height="48" rx="12" fill="#F59E0B" opacity=".15"/>
         <path d="M16 32 L20 18 L24 26 L28 20 L32 32" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         <circle cx="24" cy="14" r="4" fill="#F59E0B" opacity=".7"/>
@@ -51,7 +51,7 @@ const tools = {
       name: 'Figma Make',
       tag: 'AI Design',
       color: '#A259FF',
-      icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      icon: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="48" height="48" rx="12" fill="#A259FF" opacity=".15"/>
         <circle cx="18" cy="18" r="6" fill="#1ABCFE" opacity=".8"/>
         <circle cx="30" cy="18" r="6" fill="#A259FF" opacity=".8"/>
@@ -66,7 +66,7 @@ const tools = {
       name: 'Cursor',
       tag: 'AI Editor',
       color: '#6EE7B7',
-      icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      icon: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="48" height="48" rx="12" fill="#6EE7B7" opacity=".1"/>
         <path d="M24 10 L38 34 L24 28 L10 34 Z" fill="#6EE7B7" opacity=".9"/>
         <path d="M24 10 L38 34 L24 28 Z" fill="white" opacity=".2"/>
@@ -108,7 +108,7 @@ const tools = {
       name: 'Antigravity',
       tag: 'AI Tools',
       color: '#818CF8',
-      icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      icon: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="48" height="48" rx="12" fill="#818CF8" opacity=".12"/>
         <circle cx="24" cy="24" r="10" stroke="#818CF8" stroke-width="2" stroke-dasharray="4 3"/>
         <circle cx="24" cy="12" r="3" fill="#818CF8"/>
@@ -120,7 +120,7 @@ const tools = {
       name: 'Emergent',
       tag: 'AI Build',
       color: '#F472B6',
-      icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      icon: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="48" height="48" rx="12" fill="#F472B6" opacity=".1"/>
         <path d="M24 10 L26 20 L36 18 L28 26 L34 36 L24 30 L14 36 L20 26 L12 18 L22 20 Z" fill="#F472B6" opacity=".8"/>
       </svg>`
@@ -129,7 +129,7 @@ const tools = {
       name: 'AI Studio',
       tag: 'Google AI',
       color: '#4285F4',
-      icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      icon: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="48" height="48" rx="12" fill="#4285F4" opacity=".1"/>
         <path d="M24 10 C17.4 10 12 15.4 12 22 C12 28.6 17.4 34 24 34 C30.6 34 36 28.6 36 22" stroke="#4285F4" stroke-width="2.5" stroke-linecap="round"/>
         <circle cx="24" cy="22" r="5" fill="#4285F4" opacity=".7"/>
@@ -140,7 +140,7 @@ const tools = {
       name: 'Lovable',
       tag: 'AI Builder',
       color: '#FF6B6B',
-      icon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      icon: `<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="48" height="48" rx="12" fill="#FF6B6B" opacity=".1"/>
         <path d="M24 36 C24 36 10 28 10 19 C10 14.6 13.6 11 18 11 C20.5 11 22.8 12.2 24 14 C25.2 12.2 27.5 11 30 11 C34.4 11 38 14.6 38 19 C38 28 24 36 24 36Z" fill="#FF6B6B" opacity=".8"/>
       </svg>`

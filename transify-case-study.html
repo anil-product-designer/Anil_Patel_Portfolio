@@ -1380,9 +1380,27 @@
       pointer-events: auto;
     }
   }
-</style>
-
-</head>
+    /* Accessibility: visible focus, 24px min tap targets, reduced motion */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--violet-bright, var(--green-bright, var(--teal-bright, #a855f7)));
+      outline-offset: 3px;
+    }
+    button, .nav-back, .nav-links a, .nav-project-card {
+      min-height: 24px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal-text-word span {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+</style></head>
 
 <body>
 
@@ -1559,7 +1577,7 @@
       <span class="sl-text">Research &amp; Insights</span>
       <span class="sl-num">/ 03</span>
     </div>
-    <div class="section-title reveal-text">What existing enterprise translation tools do and where they fail?</div>
+    <h2 class="section-title reveal-text">What existing enterprise translation tools do and where they fail?</h2>
     <div class="research-grid reveal">
       <div class="research-block">
         <div class="research-block-title">What I Reviewed</div>

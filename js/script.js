@@ -242,6 +242,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Marquee Pause / Play Toggle
+    document.querySelectorAll('.marquee-pause-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const selector = btn.getAttribute('data-marquee-target');
+            const target = selector ? document.querySelector(selector) : null;
+            if (!target) return;
+            const isPaused = btn.getAttribute('aria-pressed') === 'true';
+            const nextPaused = !isPaused;
+            target.style.animationPlayState = nextPaused ? 'paused' : 'running';
+            btn.setAttribute('aria-pressed', String(nextPaused));
+            btn.textContent = nextPaused ? (btn.textContent.replace('Pause', 'Play')) : (btn.textContent.replace('Play', 'Pause'));
+        });
+    });
 });
 
 

@@ -1595,9 +1595,27 @@
       pointer-events: auto;
     }
   }
-</style>
-
-</head>
+    /* Accessibility: visible focus, 24px min tap targets, reduced motion */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--violet-bright, var(--green-bright, var(--teal-bright, #a855f7)));
+      outline-offset: 3px;
+    }
+    button, .nav-back, .nav-links a, .nav-project-card {
+      min-height: 24px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal-text-word span {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+</style></head>
 
 <body>
 
@@ -1679,7 +1697,7 @@
     </div>
     <div class="platform-grid reveal">
       <div class="platform-left">
-        <div class="section-title">What is Rumble Rewards?</div>
+        <h2 class="section-title">What is Rumble Rewards?</h2>
         <p class="platform-desc">
           Rumble Rewards is a fintech platform built around the idea of <strong>Pay Now, Rent Later</strong> helping
           users manage rent payments while building better financial habits.
@@ -1734,7 +1752,7 @@
       <span class="sl-text">My Role</span>
       <span class="sl-num">/ 02</span>
     </div>
-    <div class="section-title reveal-text">What I worked on.</div>
+    <h2 class="section-title reveal-text">What I worked on.</h2>
     <p class="section-sub reveal">Conversion-focused mobile storefront design not full product UX.</p>
     <div class="role-grid reveal">
       <div>
@@ -1786,7 +1804,7 @@
     </div>
     <div class="problem-grid reveal">
       <div>
-        <div class="section-title">Users decide in seconds.</div>
+        <h2 class="section-title">Users decide in seconds.</h2>
         <p
           style="font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:20px;color:var(--text-muted);margin-bottom:32px;">
           The Play Store is not a website. It's a <strong style="color:var(--text);font-style:normal;">5-second
@@ -1836,8 +1854,8 @@
       <span class="sl-num">/ 04</span>
     </div>
     <div class="objective-center reveal">
-      <div class="section-title" style="text-align:center;margin-bottom:12px;">Redesign the Play Store screenshots to do
-        five things.</div>
+      <h2 class="section-title" style="text-align:center;margin-bottom:12px;">Redesign the Play Store screenshots to do
+        five things.</h2>
       <p
         style="font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:18px;color:var(--text-muted);text-align:center;margin-bottom:48px;">
         Each one traceable to a user behavior or business outcome.</p>
@@ -1872,7 +1890,7 @@
       <span class="sl-text">Research &amp; Insights</span>
       <span class="sl-num">/ 05</span>
     </div>
-    <div class="section-title reveal-text">What high-performing apps do differently.</div>
+    <h2 class="section-title reveal-text">What high-performing apps do differently.</h2>
     <p class="section-sub reveal">Studied fintech and consumer apps on the Play Store to understand conversion patterns.
     </p>
     <div class="research-grid reveal">
@@ -2100,7 +2118,7 @@
       <span class="sl-text">Final Screenshot Flow</span>
       <span class="sl-num">/ 07</span>
     </div>
-    <div class="section-title reveal-text">Visual progression.</div>
+    <h2 class="section-title reveal-text">Visual progression.</h2>
     <p class="section-sub reveal">8 screens designed as a conversion-first narrative.</p>
 
     <div class="screens-grid">
@@ -2316,7 +2334,7 @@
       <span class="sl-text">Key Learnings</span>
       <span class="sl-num">/ 09</span>
     </div>
-    <div class="section-title reveal">What this project taught me.</div>
+    <h2 class="section-title reveal">What this project taught me.</h2>
     <p class="section-sub reveal">5 principles I'd apply to every Play Store design from here forward.</p>
     <div class="learnings-grid reveal">
       <div class="learning-card">
@@ -2358,7 +2376,7 @@
       <span class="sl-text">What This Case Study Demonstrates</span>
       <span class="sl-num">/ 10</span>
     </div>
-    <div class="section-title reveal" style="margin-bottom:48px;">The thinking behind the screens.</div>
+    <h2 class="section-title reveal" style="margin-bottom:48px;">The thinking behind the screens.</h2>
     <div class="dem-grid reveal">
       <div class="dem-item">
         <div class="dem-icon"><i data-lucide="user-check"></i></div>

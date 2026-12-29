@@ -1831,9 +1831,27 @@
       pointer-events: auto;
     }
   }
-</style>
-
-</head>
+    /* Accessibility: visible focus, 24px min tap targets, reduced motion */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--violet-bright, var(--green-bright, var(--teal-bright, #a855f7)));
+      outline-offset: 3px;
+    }
+    button, .nav-back, .nav-links a, .nav-project-card {
+      min-height: 24px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal-text-word span {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+</style></head>
 
 <body>
 
@@ -1947,7 +1965,7 @@
       <span class="sl-text">The Real Market Problem</span>
       <span class="sl-num">/ 02</span>
     </div>
-    <div class="section-title reveal-text">Trekking is growing.<br>Planning is broken.</div>
+    <h2 class="section-title reveal-text">Trekking is growing.<br>Planning is broken.</h2>
     <p class="section-sub reveal">Today's trekking workflow is six apps, zero coordination, and no trust.</p>
 
     <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">
@@ -2016,7 +2034,7 @@
       <span class="sl-text">Research &amp; Validation</span>
       <span class="sl-num">/ 03</span>
     </div>
-    <div class="section-title reveal-text">What real trekkers said.</div>
+    <h2 class="section-title reveal-text">What real trekkers said.</h2>
     <p class="section-sub reveal">Mixed methods interviews, surveys, and competitive analysis against Indiahikes,
       Meetup, and
       AllTrails.</p>
@@ -2077,7 +2095,7 @@
     </div>
     <div class="direction-split reveal">
       <div class="direction-left">
-        <div class="section-title">Not "another trekking app."<br>A trust-driven ecosystem.</div>
+        <h2 class="section-title">Not "another trekking app."<br>A trust-driven ecosystem.</h2>
         <p
           style="font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:20px;color:var(--text-muted);margin-bottom:32px;">
           This shift moved the project from feature-based thinking to <strong
@@ -2116,7 +2134,7 @@
       <span class="sl-text">Product Goals &amp; KPIs</span>
       <span class="sl-num">/ 05</span>
     </div>
-    <div class="section-title reveal-text">What success looks like precisely.</div>
+    <h2 class="section-title reveal-text">What success looks like precisely.</h2>
     <p class="section-sub reveal">Not features. Not screens. Defined business and user outcomes traceable to design
       decisions.
     </p>
@@ -2190,7 +2208,7 @@
       <span class="sl-text">MVP Scope Phase 1</span>
       <span class="sl-num">/ 06</span>
     </div>
-    <div class="section-title reveal">Testing the trust layer.</div>
+    <h2 class="section-title reveal">Testing the trust layer.</h2>
     <p class="section-sub reveal">Qualitative logic testing with 8 users from beginner to mountain leader.</p>
     <div class="methodology-grid reveal">
       <div class="method-item">
@@ -2483,7 +2501,7 @@
       <span class="sl-text">Monetization Strategy</span>
       <span class="sl-num">/ 08</span>
     </div>
-    <div class="section-title reveal">Built for scale.</div>
+    <h2 class="section-title reveal">Built for scale.</h2>
     <p class="section-sub reveal">A sustainable multi-stream revenue model that doesn't sacrifice user trust.</p>
 
     <div class="mono-grid reveal">
@@ -2535,7 +2553,7 @@
       <span class="sl-text">Information Architecture</span>
       <span class="sl-num">/ 09</span>
     </div>
-    <div class="section-title reveal">Navigation designed as a user journey, not a menu.</div>
+    <h2 class="section-title reveal">Navigation designed as a user journey, not a menu.</h2>
     <p class="section-sub reveal">Five tabs. Each one owns a stage of the trekker's lifecycle.</p>
     <div class="ia-nav reveal">
       <div class="ia-tab">
@@ -2589,7 +2607,7 @@
       <span class="sl-text">Usability Testing</span>
       <span class="sl-num">/ 10</span>
     </div>
-    <div class="section-title reveal">8 participants. 4 tasks. Real feedback.</div>
+    <h2 class="section-title reveal">8 participants. 4 tasks. Real feedback.</h2>
     <div class="testing-grid reveal">
       <div class="testing-left">
         <div
@@ -2638,7 +2656,7 @@
       <span class="sl-text">Edge Cases &amp; Complexity</span>
       <span class="sl-num">/ 11</span>
     </div>
-    <div class="section-title reveal">Designed for when things go wrong.</div>
+    <h2 class="section-title reveal">Designed for when things go wrong.</h2>
     <p class="section-sub reveal">Edge cases are first-class design decisions. Handling failure gracefully is what
       separates
       enterprise-grade from demo-grade.</p>
@@ -2689,7 +2707,7 @@
     </div>
     <div class="comp-grid reveal">
       <div class="comp-left">
-        <div class="section-title">What separates TrailTribe from every existing solution.</div>
+        <h2 class="section-title">What separates TrailTribe from every existing solution.</h2>
         <div class="comp-diff">
           <div class="comp-item">Integrates trust, planning, and community: no competitor owns all three</div>
           <div class="comp-item">Reduces context switching: the full journey lives in one product</div>

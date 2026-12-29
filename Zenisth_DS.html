@@ -1470,6 +1470,26 @@
   .nav-project-title { font-size: 26px; font-weight: 700; margin: 0 0 14px; }
   .nav-project-btn { font-size: 13px; color: var(--accent, #a855f7); }
   @media (max-width: 768px) { .project-nav-section { padding: 56px 24px; } .project-nav-grid { grid-template-columns: 1fr; } }
+    /* Accessibility: visible focus, 24px min tap targets, reduced motion */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--violet-bright, var(--green-bright, var(--teal-bright, #a855f7)));
+      outline-offset: 3px;
+    }
+    button, .nav-back, .nav-links a, .nav-project-card {
+      min-height: 24px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal-text-word span {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
 </style></head>
 <body>
 

@@ -2432,3 +2432,67 @@ a svg {
     transform: none !important;
   }
 }
+
+/* Experience Card Subtitle & Paragraph Gap */
+.experience-card__subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.experience-card__desc + .experience-card__desc {
+  margin-top: 12px;
+}
+
+/* Visible Focus & 24px Minimum Tap Targets */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--violet-bright);
+  outline-offset: 3px;
+}
+
+button,
+.nav__link,
+.hire-me-pill,
+.btn,
+.footer__links a,
+.copy-email-btn,
+.marquee-pause-btn {
+  min-height: 24px;
+  min-width: 24px;
+}
+
+/* Marquee Pause Button */
+.marquee-controls {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1100px;
+  margin: 0 auto 12px;
+  padding: 0 24px;
+}
+
+.marquee-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.marquee-pause-btn:hover {
+  color: var(--text);
+  border-color: var(--violet-bright);
+  background: rgba(124, 58, 237, 0.2);
+}

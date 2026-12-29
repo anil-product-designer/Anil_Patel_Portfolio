@@ -7,12 +7,13 @@
 ## AUDIT SUMMARY (Honest Assessment)
 
 ### What is working ✅
-- Design token system with CSS custom properties is solid.
+- Design token system with CSS custom properties is solid (readable labels use `--text-muted`; decorative numbers stay `--text-dim`; `.dim` uses `var(--text)`).
 - Noise texture overlay creates consistent premium feel.
-- Scroll-reveal animation pattern is consistent across all case studies.
-- Color palette coherence — dark backgrounds, accent-green or accent-violet per case study, maintained well.
-- Section label pattern (`section-label → section-title → section-sub`) is consistent.
-- Section alternating backgrounds (odd/even `var(--bg)` / `var(--bg2)`) implemented correctly.
+- Scroll-reveal animation pattern is consistent across all case studies, with `@media (prefers-reduced-motion: reduce)` keeping all content visible.
+- Color palette coherence — dark backgrounds, accent-green (`trailtribe`), accent-teal (`idp`), or accent-violet (`transify`, `rumble-rewards`, global) maintained well.
+- `transify-case-study.html` and `idp-case-study.html` are now self-contained (no `styles.css` + `<style>` overlap).
+- Explicit property transitions used across global and case study files (no `transition: all`).
+- Visible `:focus-visible` outlines, `24px` minimum tap targets, semantic `<h2>` section titles, marquee pause buttons, and `.decision-media-placeholder` slots are implemented.
 
 ### What is broken or inconsistent ⚠️
 - **Font family conflict** — `responsive.md` says body should use `'DM Mono', monospace`. Actual code uses `'Stage Grotesk', sans-serif`. This is a direct conflict between the documented standard and implementation. Heading font `Bricolage Grotesque` is used in trailtribe but `Syne` is the standard in `responsive.md`. These are NOT interchangeable — do not mix them.

@@ -224,13 +224,15 @@ section  { padding: 112px 48px; }
   rel="stylesheet">
 ```
 
-### Font Role Map
+### Font Role Map (Matches Live Code)
 
 | Font | Family | Use |
 |---|---|---|
-| **Syne** | `'Syne', sans-serif` | All **display headings**, logo, section titles, card titles, nav logo |
-| **DM Mono** | `'DM Mono', monospace` | **Body text**, labels, tags, nav links, form inputs, all `<body>` text |
-| **Fraunces** | `'Fraunces', serif` | **Italic accents** — subtitles, philosophy quotes, pullquotes, hero subtitles |
+| **Bricolage Grotesque** | `'Bricolage Grotesque', sans-serif` | **Display headings** across global pages (`styles.css`) and 4 case studies (`transify`, `idp`, `trailtribe`, `rumble-rewards`) |
+| **Syne** | `'Syne', sans-serif` | **Display headings** in `Zenisth_DS.html` |
+| **Stage Grotesk** | `'Stage Grotesk', sans-serif` | **Body text** in case studies (`transify`, `idp`, `trailtribe`, `rumble-rewards`) |
+| **DM Mono** | `'DM Mono', monospace` | **Body text**, labels, tags, nav links, form inputs on global pages (`styles.css`) and `Zenisth_DS.html` |
+| **Fraunces** | `'Fraunces', serif` | **Italic accents** — lead bio line, philosophy quotes, pullquotes, hero subtitles |
 
 ### Body Base
 

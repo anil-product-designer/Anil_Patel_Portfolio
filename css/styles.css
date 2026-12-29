@@ -2597,3 +2597,67 @@ button,
     transform: none;
   }
 }
+/* Mobile & Tablet Menu: Top-Left Aligned Rows, Bottom Dividers, Right Arrow */
+@media (max-width: 1024px) {
+  .nav__logo-wrapper {
+    position: relative;
+    z-index: 1001;
+  }
+
+  .menu-toggle {
+    display: flex;
+    position: relative;
+    z-index: 1001;
+  }
+
+  .nav__links {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 10, 15, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 96px 24px 32px;
+    gap: 0;
+    z-index: 999;
+    overflow-y: auto;
+  }
+
+  .nav__links--active {
+    display: flex;
+  }
+
+  .nav__links li {
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav__links .nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 0;
+    text-align: left;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  .nav__links .nav__link::after,
+  .nav__links .nav__link--active::after {
+    content: '\2192';
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 18px;
+    color: var(--violet-bright);
+    margin-left: 16px;
+    flex-shrink: 0;
+  }
+}

@@ -171,14 +171,39 @@ document.addEventListener('DOMContentLoaded', () => {
         track.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
     }
 
-    // Contact Form Submission (Web3Forms)
+    // Contact Form Submission (FormSubmit -> anil.patelit8266@gmail.com) + WhatsApp Pre-fill
     const contactForm = document.querySelector('.contact-form');
     if (contactForm) {
+        const whatsappBtn = contactForm.querySelector('.whatsapp-btn');
+        if (whatsappBtn) {
+            whatsappBtn.addEventListener('click', () => {
+                const name = (contactForm.querySelector('#name')?.value || '').trim();
+                const email = (contactForm.querySelector('#email')?.value || '').trim();
+                const company = (contactForm.querySelector('#company')?.value || '').trim();
+                const message = (contactForm.querySelector('#message')?.value || '').trim();
+                if (name || email || message) {
+                    const parts = ['Hi Anil,'];
+                    if (name) parts.push(`Name: ${name}`);
+                    if (email) parts.push(`Email: ${email}`);
+                    if (company) parts.push(`Company/Project: ${company}`);
+                    if (message) parts.push(`Message: ${message}`);
+                    whatsappBtn.href = `https://wa.me/918160333948?text=${encodeURIComponent(parts.join('\n'))}`;
+                } else {
+                    whatsappBtn.href = 'https://wa.me/918160333948';
+                }
+            });
+        }
+
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = contactForm.querySelector('button[type="submit"]');
             const statusEl = contactForm.querySelector('.form-status');
             const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+            const name = (contactForm.querySelector('#name')?.value || '').trim();
+            const email = (contactForm.querySelector('#email')?.value || '').trim();
+            const company = (contactForm.querySelector('#company')?.value || '').trim() || 'Not specified';
+            const message = (contactForm.querySelector('#message')?.value || '').trim();
 
             if (submitBtn) {
                 submitBtn.disabled = true;
@@ -186,32 +211,45 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const formData = new FormData(contactForm);
-            // Replace YOUR_ACCESS_KEY with your Web3Forms access key from https://web3forms.com/
-            formData.append('access_key', 'YOUR_ACCESS_KEY');
+            formData.append('_subject', `New Portfolio Inquiry from ${name || 'Visitor'}`);
+            formData.append('_template', 'table');
+            formData.append('_captcha', 'false');
 
             try {
-                const response = await fetch('https://api.web3forms.com/submit', {
+                const response = await fetch('https://formsubmit.co/ajax/anil.patelit8266@gmail.com', {
                     method: 'POST',
+                    headers: { 'Accept': 'application/json' },
                     body: formData
                 });
                 const result = await response.json();
 
                 if (statusEl) {
                     statusEl.hidden = false;
-                    if (response.ok && result.success) {
+                    statusEl.textContent = '';
+                    if (response.ok && (result.success === 'true' || result.success === true)) {
                         statusEl.className = 'form-status form-status--success';
-                        statusEl.textContent = 'Thanks for reaching out! Your message has been sent.';
+                        const title = document.createElement('strong');
+                        title.textContent = 'Message sent to Anil Patel!';
+                        const summary = document.createElement('p');
+                        summary.style.marginTop = '8px';
+                        summary.textContent = `Submitted by: ${name} (${email}) | Company/Project: ${company}`;
+                        const msgLine = document.createElement('p');
+                        msgLine.style.marginTop = '4px';
+                        msgLine.textContent = `Message: ${message}`;
+                        statusEl.appendChild(title);
+                        statusEl.appendChild(summary);
+                        statusEl.appendChild(msgLine);
                         contactForm.reset();
                     } else {
                         statusEl.className = 'form-status form-status--error';
-                        statusEl.textContent = result.message || 'Could not send message. Please email anil.patelit8266@gmail.com directly.';
+                        statusEl.textContent = result.message || 'Could not send right now. Please use the WhatsApp button or email anil.patelit8266@gmail.com directly.';
                     }
                 }
             } catch (err) {
                 if (statusEl) {
                     statusEl.hidden = false;
                     statusEl.className = 'form-status form-status--error';
-                    statusEl.textContent = 'Network error. Please email anil.patelit8266@gmail.com directly.';
+                    statusEl.textContent = 'Network error. Please use the WhatsApp button or email anil.patelit8266@gmail.com directly.';
                 }
             } finally {
                 if (submitBtn) {

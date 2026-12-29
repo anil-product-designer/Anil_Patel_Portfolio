@@ -2542,3 +2542,4 @@ button,
     grid-column: span 1;
   }
 }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }

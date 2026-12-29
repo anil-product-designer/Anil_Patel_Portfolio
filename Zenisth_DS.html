@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="assets/images/ap-logo.svg">
 <title>Building the Zenisth AI Design System</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -27,7 +26,7 @@
     --text-3: #5E5A78;
     --mono: 'DM Mono', monospace;
     --sans: 'DM Mono', monospace;
-    --display: 'Syne', sans-serif;
+    --display: 'Bricolage Grotesque', sans-serif;
   }
 
   html { scroll-behavior: smooth; }
@@ -1507,6 +1506,7 @@
       flex-shrink: 0;
     }
 </style>  <link rel="stylesheet" href="css/case-study-shared.css?v=1">
+  <link rel="stylesheet" href="css/type-system.css?v=1">
 </head>
 <body>
 
@@ -1525,8 +1525,8 @@
     <li><a href="#reflection">Reflection</a></li>
     <li>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme" style="background:none; border:none; cursor:pointer; font-size:16px; margin-left: 16px;">
-        <span class="sun-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
-        <span class="moon-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+        <span class="sun-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+        <span class="moon-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
       </button>
     </li>
   </ul>
@@ -1610,22 +1610,22 @@
 
   <div class="chaos-grid">
     <div class="chaos-card reveal">
-      <div class="chaos-icon"><i data-lucide="layout-template"></i></div>
+      <div class="chaos-icon"><i aria-hidden="true" data-lucide="layout-template"></i></div>
       <div class="chaos-title">No Wireframes</div>
       <div class="chaos-desc">No existing UX flows, user journeys, or product screens to reference. Every interaction had to be designed from the ground up.</div>
     </div>
     <div class="chaos-card reveal">
-      <div class="chaos-icon"><i data-lucide="blocks"></i></div>
+      <div class="chaos-icon"><i aria-hidden="true" data-lucide="blocks"></i></div>
       <div class="chaos-title">No Component System</div>
       <div class="chaos-desc">No reusable UI elements, no shared styles, no consistent patterns. Every screen was a potential inconsistency waiting to happen.</div>
     </div>
     <div class="chaos-card reveal">
-      <div class="chaos-icon"><i data-lucide="rocket"></i></div>
+      <div class="chaos-icon"><i aria-hidden="true" data-lucide="rocket"></i></div>
       <div class="chaos-title">Startup Velocity</div>
       <div class="chaos-desc">Six AI tools planned simultaneously. The product needed to move fast: but moving fast without a system would break everything at scale.</div>
     </div>
     <div class="chaos-card reveal">
-      <div class="chaos-icon"><i data-lucide="user"></i></div>
+      <div class="chaos-icon"><i aria-hidden="true" data-lucide="user"></i></div>
       <div class="chaos-title">Sole Designer</div>
       <div class="chaos-desc">As the only designer on the team, every decision was mine: architecture, visuals, documentation, and handoff. Full ownership, full responsibility.</div>
     </div>
@@ -1657,7 +1657,7 @@
 
   <div class="research-row">
     <div class="research-card reveal">
-      <h4>Design System Inspiration</h4>
+      <h3>Design System Inspiration</h3>
       <p>I deeply studied Material Design and shadcn/ui: not to copy patterns, but to understand the thinking behind scalable systems: token hierarchies, component behaviors, accessibility standards, and governance models.</p>
       <div class="pill-row">
         <span class="pill">Material Design</span>
@@ -1667,7 +1667,7 @@
       </div>
     </div>
     <div class="research-card reveal">
-      <h4>AI SaaS Pattern Audit</h4>
+      <h3>AI SaaS Pattern Audit</h3>
       <p>I audited the UI patterns of leading B2B AI SaaS products to understand what creates trust, clarity, and usability in AI-powered interfaces: and what to intentionally avoid.</p>
       <div class="pill-row">
         <span class="pill">B2B SaaS Audits</span>
@@ -1797,17 +1797,17 @@
 
   <div class="component-flow reveal">
     <div class="flow-step">PRD Requirements</div>
-    <div class="flow-arrow"><i data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
+    <div class="flow-arrow"><i aria-hidden="true" data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
     <div class="flow-step">Full UX Flows</div>
-    <div class="flow-arrow"><i data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
+    <div class="flow-arrow"><i aria-hidden="true" data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
     <div class="flow-step">Wireframes</div>
-    <div class="flow-arrow"><i data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
+    <div class="flow-arrow"><i aria-hidden="true" data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
     <div class="flow-step">Screen Audit</div>
-    <div class="flow-arrow"><i data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
+    <div class="flow-arrow"><i aria-hidden="true" data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
     <div class="flow-step">Component List</div>
-    <div class="flow-arrow"><i data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
+    <div class="flow-arrow"><i aria-hidden="true" data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
     <div class="flow-step">MVP Prioritization</div>
-    <div class="flow-arrow"><i data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
+    <div class="flow-arrow"><i aria-hidden="true" data-lucide="arrow-right" style="width: 1em; height: 1em;"></i></div>
     <div class="flow-step">Build & Variant</div>
   </div>
 
@@ -1817,49 +1817,49 @@
   <div class="states-grid reveal">
     <div class="state-card">
       <div class="state-dot" style="background: rgba(90,70,199,0.15); border: 1px solid rgba(90,70,199,0.3);">
-        <span style="font-size:12px; color: var(--brand-light);"><i data-lucide="check" style="width: 1em; height: 1em;"></i></span>
+        <span style="font-size:12px; color: var(--brand-light);"><i aria-hidden="true" data-lucide="check" style="width: 1em; height: 1em;"></i></span>
       </div>
       <div class="state-name">Default</div>
     </div>
     <div class="state-card">
       <div class="state-dot" style="background: rgba(90,70,199,0.25); border: 1px solid rgba(90,70,199,0.5);">
-        <span style="font-size:12px;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+        <span style="font-size:12px;"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
       </div>
       <div class="state-name">Hover</div>
     </div>
     <div class="state-card">
       <div class="state-dot" style="background: rgba(90,70,199,0.35); border: 1px solid var(--brand);">
-        <span style="font-size:12px;"><i data-lucide="check" style="width: 1em; height: 1em;"></i></span>
+        <span style="font-size:12px;"><i aria-hidden="true" data-lucide="check" style="width: 1em; height: 1em;"></i></span>
       </div>
       <div class="state-name">Active</div>
     </div>
     <div class="state-card">
       <div class="state-dot" style="background: rgba(90,70,199,0.2); border: 2px solid var(--brand-light);">
-        <span style="font-size:12px; color:var(--brand-light);"><i data-lucide="check" style="width: 1em; height: 1em;"></i></span>
+        <span style="font-size:12px; color:var(--brand-light);"><i aria-hidden="true" data-lucide="check" style="width: 1em; height: 1em;"></i></span>
       </div>
       <div class="state-name">Focus</div>
     </div>
     <div class="state-card">
       <div class="state-dot" style="background: rgba(40,200,100,0.12); border: 1px solid rgba(40,200,100,0.3);">
-        <span style="font-size:12px;"><i data-lucide="check" style="width: 1em; height: 1em;"></i></span>
+        <span style="font-size:12px;"><i aria-hidden="true" data-lucide="check" style="width: 1em; height: 1em;"></i></span>
       </div>
       <div class="state-name">Success</div>
     </div>
     <div class="state-card">
       <div class="state-dot" style="background: rgba(220,60,60,0.12); border: 1px solid rgba(220,60,60,0.3);">
-        <span style="font-size:12px;"><i data-lucide="check" style="width: 1em; height: 1em;"></i></span>
+        <span style="font-size:12px;"><i aria-hidden="true" data-lucide="check" style="width: 1em; height: 1em;"></i></span>
       </div>
       <div class="state-name">Error</div>
     </div>
     <div class="state-card">
       <div class="state-dot" style="background: rgba(255,180,0,0.12); border: 1px solid rgba(255,180,0,0.3);">
-        <span style="font-size:12px;"><i data-lucide="check" style="width: 1em; height: 1em;"></i></span>
+        <span style="font-size:12px;"><i aria-hidden="true" data-lucide="check" style="width: 1em; height: 1em;"></i></span>
       </div>
       <div class="state-name">Info</div>
     </div>
     <div class="state-card">
       <div class="state-dot" style="background: rgba(120,120,120,0.1); border: 1px solid rgba(120,120,120,0.2);">
-        <span style="font-size:12px; opacity:0.4;"><i data-lucide="check" style="width: 1em; height: 1em;"></i></span>
+        <span style="font-size:12px; opacity:0.4;"><i aria-hidden="true" data-lucide="check" style="width: 1em; height: 1em;"></i></span>
       </div>
       <div class="state-name">Disabled</div>
     </div>
@@ -1944,27 +1944,27 @@
     <!-- AI PIPELINE -->
     <div class="ai-pipeline reveal">
       <div class="ai-pipe-step">
-        <div class="ai-pipe-icon"><i data-lucide="library"></i></div>
+        <div class="ai-pipe-icon"><i aria-hidden="true" data-lucide="library"></i></div>
         <div class="ai-pipe-name">Design System</div>
         <div class="ai-pipe-sub">Figma Tokens</div>
       </div>
       <div class="ai-pipe-step">
-        <div class="ai-pipe-icon"><i data-lucide="file-text"></i></div>
+        <div class="ai-pipe-icon"><i aria-hidden="true" data-lucide="file-text"></i></div>
         <div class="ai-pipe-name">Documentation</div>
         <div class="ai-pipe-sub">Design_Tokens.md</div>
       </div>
       <div class="ai-pipe-step">
-        <div class="ai-pipe-icon"><i data-lucide="bot"></i></div>
+        <div class="ai-pipe-icon"><i aria-hidden="true" data-lucide="bot"></i></div>
         <div class="ai-pipe-name">AI Coding</div>
         <div class="ai-pipe-sub">Vibe Code Sessions</div>
       </div>
       <div class="ai-pipe-step">
-        <div class="ai-pipe-icon"><i data-lucide="code"></i></div>
+        <div class="ai-pipe-icon"><i aria-hidden="true" data-lucide="code"></i></div>
         <div class="ai-pipe-name">Frontend</div>
         <div class="ai-pipe-sub">Token-Consistent UI</div>
       </div>
       <div class="ai-pipe-step">
-        <div class="ai-pipe-icon"><i data-lucide="package"></i></div>
+        <div class="ai-pipe-icon"><i aria-hidden="true" data-lucide="package"></i></div>
         <div class="ai-pipe-name">Product</div>
         <div class="ai-pipe-sub">Zenisth AI Platform</div>
       </div>

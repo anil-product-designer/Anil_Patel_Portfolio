@@ -1,0 +1,403 @@
+/* ==========================================================================
+   Unified Type, Spacing & Icon System (css/type-system.css)
+   Loaded across all 9 active portfolio pages.
+   ========================================================================== */
+
+/* 1. Local Stage Grotesk @font-face (only weights that exist in fonts/) */
+@font-face {
+  font-family: 'Stage Grotesk';
+  src: url('../fonts/StageGrotesk-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stage Grotesk';
+  src: url('../fonts/StageGrotesk-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stage Grotesk';
+  src: url('../fonts/StageGrotesk-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stage Grotesk';
+  src: url('../fonts/StageGrotesk-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stage Grotesk';
+  src: url('../fonts/StageGrotesk-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. Type & Spacing Tokens */
+:root {
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Stage Grotesk', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-quote: 'Fraunces', serif;
+
+  --fs-h1: clamp(40px, 6vw, 72px);
+  --fs-h2: clamp(28px, 3vw, 36px);
+  --fs-h3: 20px;
+  --fs-lead: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-eyebrow: 12px;
+  --fs-quote: clamp(24px, 4vw, 48px);
+
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+  --sp-96: 96px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fs-h3: 18px;
+  }
+}
+
+/* 3. Font Family Roles */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+h1, h2, h3,
+.hero__headline,
+.about-hero__headline,
+.contact-page__title,
+.hero-title,
+.section-title,
+.work-card__title,
+.tool-hero h2,
+.contact-strip h2,
+.stat-num,
+.hero-stat-num,
+.metric-num,
+.outcome-num,
+.decision-number,
+.decision-title,
+.nav-project-title,
+.nav__logo-text {
+  font-family: var(--font-display);
+}
+
+.section-label,
+.section-label span,
+.section-label .num,
+.section-label .sl-text,
+.section-label .sl-num,
+.hero-eyebrow,
+.hero-label,
+.chapter-label,
+.hero__tags--plain .hero__tag,
+.stat-label,
+.hero-stat-label,
+.work-card__meta,
+.nav-project-label,
+.footer__bottom,
+.info-group h4,
+.form-group label,
+.decision-badge,
+.decision-media-placeholder__badge {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Philosophy quote on homepage only */
+.philosophy__text {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-quote);
+  line-height: 1.3;
+  letter-spacing: 0;
+  max-width: 38ch;
+}
+
+/* 4. Type Scale & Wrapping */
+h1, .hero__headline, .about-hero__headline, .contact-page__title, .hero-title {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h2, .section-title, .contact-strip h2, .tool-hero h2 {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h3, .work-card__title, .decision-title, .decision-headline, .nav-project-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.hero__subheadline,
+.about-hero__body--lead,
+.contact-page__intro,
+.section-sub {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+p, li {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.work-card__desc,
+.testimonial__desc,
+.experience-card__desc,
+.specialization-card p,
+.work-style-card p,
+.decision-media-placeholder__caption {
+  font-size: var(--fs-small);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.nav__link,
+.nav-links a,
+.btn,
+.hire-me-pill,
+.back-btn,
+.nav-project-btn,
+.copy-email-btn,
+.marquee-pause-btn,
+.footer__links a {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+}
+
+/* Tabular Numbers */
+.stat-num,
+.hero-stat-num,
+.metric-num,
+.outcome-num,
+.decision-number,
+.work-card__year,
+.experience-card__meta h4,
+.experience-card h4 {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Spacing Scale (4, 8, 12, 16, 24, 32, 48, 64, 96px) */
+.about, .work, .philosophy, .contact-strip,
+.about-hero, .thinking-statement, .experience,
+.specialization, .working-style, .contact-page,
+.design-system,
+body > section:not(.hero) {
+  padding-top: var(--sp-96);
+  padding-bottom: var(--sp-96);
+}
+
+.section-title {
+  margin-top: 0;
+  margin-bottom: var(--sp-48);
+}
+
+.section-label {
+  margin-top: 0;
+  margin-bottom: var(--sp-12);
+}
+
+h1, h2 {
+  margin-top: 0;
+}
+
+h1 + p, h2 + p, .section-title + .section-sub {
+  margin-top: var(--sp-16);
+}
+
+p + p {
+  margin-top: var(--sp-16);
+}
+
+p + .hero__cta,
+p + .btn,
+p + .contact-actions,
+.hero__subheadline + .hero__cta {
+  margin-top: var(--sp-32);
+}
+
+.hero__cta,
+.contact-strip__actions,
+.contact-actions {
+  gap: var(--sp-12);
+}
+
+.work__grid,
+.specialization__grid,
+.working-style__grid,
+.tools-grid,
+.project-nav-grid,
+.metrics-grid,
+.edge-grid,
+.principles-grid {
+  gap: var(--sp-24);
+}
+
+.work-card__body,
+.specialization-card,
+.work-style-card,
+.nav-project-card,
+.testimonial-card {
+  padding: var(--sp-32);
+}
+
+.form-group {
+  margin-bottom: var(--sp-24);
+}
+
+.form-group label {
+  margin-bottom: var(--sp-8);
+}
+
+.decision-body h3 {
+  margin-top: var(--sp-32);
+  margin-bottom: var(--sp-12);
+}
+
+.decision-media-placeholder {
+  gap: var(--sp-8);
+}
+
+@media (max-width: 1024px) {
+  .about, .work, .philosophy, .contact-strip,
+  .about-hero, .thinking-statement, .experience,
+  .specialization, .working-style, .contact-page,
+  .design-system,
+  body > section:not(.hero) {
+    padding-top: var(--sp-64);
+    padding-bottom: var(--sp-64);
+  }
+  .section-title {
+    margin-bottom: var(--sp-32);
+  }
+  .work-card__body,
+  .specialization-card,
+  .work-style-card,
+  .nav-project-card,
+  .testimonial-card {
+    padding: var(--sp-24);
+  }
+}
+
+@media (max-width: 768px) {
+  .about, .work, .philosophy, .contact-strip,
+  .about-hero, .thinking-statement, .experience,
+  .specialization, .working-style, .contact-page,
+  .design-system,
+  body > section:not(.hero) {
+    padding-top: var(--sp-48);
+    padding-bottom: var(--sp-48);
+  }
+  .work__grid,
+  .specialization__grid,
+  .working-style__grid,
+  .tools-grid,
+  .project-nav-grid,
+  .metrics-grid,
+  .edge-grid,
+  .principles-grid {
+    gap: var(--sp-16);
+  }
+}
+
+/* 6. Icon Scale & 44x44px Tap Targets */
+.icon-sm { width: 16px; height: 16px; flex-shrink: 0; }
+.icon-md { width: 20px; height: 20px; flex-shrink: 0; }
+.icon-lg { width: 24px; height: 24px; flex-shrink: 0; }
+
+svg.lucide,
+.btn svg,
+.work-card__cta svg,
+.back-btn svg,
+.nav-project-btn svg {
+  stroke-width: 1.75;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.btn,
+.work-card__cta,
+.back-btn,
+.nav-project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.tool-icon img,
+.tool-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.btn,
+.hire-me-pill,
+.menu-toggle,
+.copy-email-btn,
+.marquee-pause-btn,
+.nav__link,
+.back-btn,
+.footer__links a,
+button[type="submit"] {
+  min-width: 44px;
+  min-height: 44px;
+}

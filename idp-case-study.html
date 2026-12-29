@@ -1456,6 +1456,37 @@
         transform: none !important;
       }
     }
+    /* Decision Screenshot Placeholders */
+    .decision-media-placeholder {
+      grid-column: 2;
+      margin-top: 24px;
+      padding: 32px 24px;
+      border: 1px dashed var(--line, rgba(255,255,255,0.16));
+      border-radius: 8px;
+      background: var(--bg2, rgba(255,255,255,0.02));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 220px;
+      gap: 8px;
+    }
+    .decision-media-placeholder__badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--violet-bright, var(--green-bright, var(--teal-bright, #a855f7)));
+    }
+    .decision-media-placeholder__caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+    @media (max-width: 900px) {
+      .decision-media-placeholder { grid-column: 1; min-height: 180px; padding: 24px 16px; }
+    }
 </style></head>
 
 <body>
@@ -1712,6 +1743,10 @@
         </div>
         <div class="principle-tag">Consent Before Compute no action before user confirms</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 01</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Processing the moment a file lands is fast for the machine</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1761,6 +1796,10 @@
         </div>
         <div class="principle-tag">Reusable Before Repeatable configure once, use everywhere</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 02</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Asking teams to reconfigure extraction logic every batch</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1819,6 +1858,10 @@
         </div>
         <div class="principle-tag">Consent Before Compute no spend without user confirmation</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 03</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: LLM + OCR costs real money. Hidden processing creates distrust.</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1865,6 +1908,10 @@
         </div>
         <div class="principle-tag">Simple Before Smart reliability before automation</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 04</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Automatic document classification sounds like smart product thinking</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1909,6 +1956,10 @@
           </div>
         </div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 05</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: A review queue is a powerful enterprise feature. It is also a V1 scope killer</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1955,6 +2006,10 @@
         </div>
         <div class="principle-tag">Simple Before Smart fewer choices at critical moments</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 06</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Asking users to pick a download format at the end of a long process is a small friction point with a large psychological cost</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -2004,6 +2059,10 @@
         </div>
         <div class="principle-tag">Reusable Before Repeatable build once, scale everywhere</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 07</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Zenisth has 6 tools. A design system built only for IDP is a dead end</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>

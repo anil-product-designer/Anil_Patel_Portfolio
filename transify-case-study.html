@@ -1400,6 +1400,37 @@
         transform: none !important;
       }
     }
+    /* Decision Screenshot Placeholders */
+    .decision-media-placeholder {
+      grid-column: 2;
+      margin-top: 24px;
+      padding: 32px 24px;
+      border: 1px dashed var(--line, rgba(255,255,255,0.16));
+      border-radius: 8px;
+      background: var(--bg2, rgba(255,255,255,0.02));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 220px;
+      gap: 8px;
+    }
+    .decision-media-placeholder__badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--violet-bright, var(--green-bright, var(--teal-bright, #a855f7)));
+    }
+    .decision-media-placeholder__caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+    @media (max-width: 900px) {
+      .decision-media-placeholder { grid-column: 1; min-height: 180px; padding: 24px 16px; }
+    }
 </style></head>
 
 <body>
@@ -1721,6 +1752,10 @@
         </div>
         <div class="principle-tag">Hick's Law: Reduce choices at every decision point</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 01</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: A single-page translation interface is faster to build</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1758,6 +1793,10 @@
         </div>
         <div class="principle-tag">Progressive Disclosure: hide complexity, surface control</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 02</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Letting users enter free-form prompts every time creates unpredictable output</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1804,6 +1843,10 @@
         </div>
         <div class="principle-tag">Loss Aversion: make cost visible before loss occurs</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 03</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Enterprise buyers have been burned by hidden charges</figcaption>
+      </figure>
     </div>
 
     <!-- Visual Breaker 1 -->
@@ -1839,6 +1882,10 @@
           </div>
         </div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 04</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Variable upload pricing forces users to calculate before they act</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1872,6 +1919,10 @@
           </div>
         </div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 05</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Pricing per translation job is a black box</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1907,6 +1958,10 @@
           </div>
         </div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 06</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Separate histories for each tool Translation, Extraction, Upload creates fragmented audit trails</figcaption>
+      </figure>
     </div>
 
     <!-- Visual Breaker 2 -->
@@ -1945,6 +2000,10 @@
         </div>
         <div class="principle-tag">Error Recovery: give users a path forward, not a dead end</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 07</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: A red error screen at a critical processing moment panics enterprise users</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -1979,6 +2038,10 @@
           </div>
         </div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 08</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: In enterprise tools, an accidental delete</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>
@@ -2014,6 +2077,10 @@
           </div>
         </div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 09</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: The strongest signal of product maturity is knowing what to cut</figcaption>
+      </figure>
     </div>
 
     <!-- Visual Breaker 3 -->
@@ -2052,6 +2119,10 @@
           </div>
         </div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 10</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: A design system that only serves one tool is a liability</figcaption>
+      </figure>
     </div>
     <!-- Visual Breaker 1 -->
     <div class="visual-box" style="height: 480px; margin: 80px 0;"></div>

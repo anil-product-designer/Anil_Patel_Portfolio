@@ -1851,6 +1851,37 @@
         transform: none !important;
       }
     }
+    /* Decision Screenshot Placeholders */
+    .decision-media-placeholder {
+      grid-column: 2;
+      margin-top: 24px;
+      padding: 32px 24px;
+      border: 1px dashed var(--line, rgba(255,255,255,0.16));
+      border-radius: 8px;
+      background: var(--bg2, rgba(255,255,255,0.02));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 220px;
+      gap: 8px;
+    }
+    .decision-media-placeholder__badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--violet-bright, var(--green-bright, var(--teal-bright, #a855f7)));
+    }
+    .decision-media-placeholder__caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+    @media (max-width: 900px) {
+      .decision-media-placeholder { grid-column: 1; min-height: 180px; padding: 24px 16px; }
+    }
 </style></head>
 
 <body>
@@ -2299,6 +2330,10 @@
         </div>
         <div class="psych-tag">Friction Reduction remove every exit from the decision path</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 01</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Users were leaving the app to verify location</figcaption>
+      </figure>
     </div>
 
     <!-- D2 -->
@@ -2337,6 +2372,10 @@
         </div>
         <div class="psych-tag">Anxiety Reduction answer the "is this right for me?" question before it's asked</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 02</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Beginners were not converting because they could not assess whether a trek was right for them</figcaption>
+      </figure>
     </div>
 
     <!-- D3 -->
@@ -2375,6 +2414,10 @@
         </div>
         <div class="psych-tag">Social Proof visible participation signals safety and desirability</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 03</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: An empty trek listing feels unsafe for beginners</figcaption>
+      </figure>
     </div>
 
     <!-- D4 -->
@@ -2414,6 +2457,10 @@
         </div>
         <div class="psych-tag">Endowed Progress Effect started actions are harder to abandon</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 04</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Users who RSVP and then feel unprepared are the ones who cancel</figcaption>
+      </figure>
     </div>
 
     <!-- D5 -->
@@ -2452,6 +2499,10 @@
         </div>
         <div class="psych-tag">Habit Loop cue <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg> routine <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg> reward, personalized per user</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 05</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Generic home screens are utilities</figcaption>
+      </figure>
     </div>
 
     <!-- D6 -->
@@ -2491,6 +2542,10 @@
         </div>
         <div class="psych-tag">Hick's Law: fewer options, faster and more confident decisions</div>
       </div>
+      <figure class="decision-media-placeholder">
+        <span class="decision-media-placeholder__badge">Approved Screenshot Slot · Decision 06</span>
+        <figcaption class="decision-media-placeholder__caption">Add approved product UI screenshot for: Showing 20 treks at once creates decision paralysis</figcaption>
+      </figure>
     </div>
 
   </section>

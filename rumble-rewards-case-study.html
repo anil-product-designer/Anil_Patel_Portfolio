@@ -793,8 +793,7 @@
       grid-template-columns: 260px 1fr;
       gap: 80px;
       align-items: start;
-      opacity: 0;
-      transform: translateY(24px);
+      
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
@@ -1610,7 +1609,8 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal, .reveal-text-word span {
+      .reveal.reveal--visible { opacity: 1; transform: translateY(0); }
+    .reveal, .reveal-text-word span {
         opacity: 1 !important;
         transform: none !important;
       }

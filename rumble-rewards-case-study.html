@@ -870,7 +870,7 @@
       font-style: italic;
       font-size: 25px;
       line-height: 1.4;
-      color: var(--text-muted);
+      color: var(--text);
       margin-bottom: 28px;
     }
 
@@ -961,12 +961,11 @@
       grid-template-columns: 200px 1fr;
       gap: 0;
       border-top: 1px solid var(--line);
-      opacity: 0;
-      transform: translateY(20px);
+      
       transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
-    .screen-row.visible {
+    .screen-row.visible, .screen-row.reveal--visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -1615,6 +1614,22 @@
         transform: none !important;
       }
     }
+    /* Icon Sizing & Visual Hierarchy Polish */
+    svg.lucide, [data-lucide] {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .psych-icon svg, .research-icon svg, .method-icon svg, .card-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+    .impact-item svg, .principle-tag svg, .nav-back svg, .nav-project-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
 </style></head>
 
 <body>
@@ -1645,7 +1660,7 @@
     <div class="hero-bg"></div>
 
     <!-- Decorative phone shape -->
-    <svg class="hero-phone" viewBox="0 0 220 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="hero-phone" width="220" height="420" viewBox="0 0 220 420" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="2" y="2" width="216" height="416" rx="32" stroke="#a855f7" stroke-width="2" />
       <rect x="80" y="18" width="60" height="8" rx="4" fill="#a855f7" opacity="0.4" />
       <rect x="20" y="60" width="180" height="300" rx="8" fill="#a855f7" opacity="0.04" />

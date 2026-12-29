@@ -202,6 +202,77 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        const resultScreen = document.getElementById('formResultScreen');
+        const resultIcon = document.getElementById('formResultIcon');
+        const resultEyebrow = document.getElementById('formResultEyebrow');
+        const resultTitle = document.getElementById('formResultTitle');
+        const resultCopy = document.getElementById('formResultCopy');
+        const resultMeta = document.getElementById('formResultMeta');
+        const resultWaBtn = document.getElementById('resultWhatsappBtn');
+        const resultMailtoLink = document.getElementById('resultMailtoLink');
+        const resultCloseBtn = document.getElementById('resultCloseBtn');
+
+        const closeResultScreen = () => {
+            if (!resultScreen) return;
+            resultScreen.classList.remove('is-open');
+            setTimeout(() => { resultScreen.hidden = true; }, prefersReducedMotion ? 0 : 200);
+        };
+
+        if (resultCloseBtn) {
+            resultCloseBtn.addEventListener('click', closeResultScreen);
+        }
+        if (resultScreen) {
+            resultScreen.addEventListener('click', (e) => {
+                if (e.target === resultScreen) closeResultScreen();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !resultScreen.hidden) closeResultScreen();
+            });
+        }
+
+        const openResultScreen = ({ success, name, email, company, message, mailtoUrl, waUrl }) => {
+            if (!resultScreen) return;
+            resultScreen.classList.toggle('is-error', !success);
+            resultScreen.classList.toggle('is-success', success);
+
+            if (resultIcon) {
+                resultIcon.innerHTML = success
+                    ? '<svg class="icon-lg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+                    : '<svg class="icon-lg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+            }
+            if (resultEyebrow) {
+                resultEyebrow.textContent = success ? 'Message received' : 'Delivery interrupted';
+            }
+            if (resultTitle) {
+                resultTitle.textContent = success ? 'Thanks for reaching out.' : 'Couldn\'t send via the form.';
+            }
+            if (resultCopy) {
+                resultCopy.textContent = success
+                    ? 'I\'ve received your note and will get back to you shortly. Need a faster reply? Start a direct chat below.'
+                    : 'Your browser or network blocked the form service, but your message is ready to send directly. Chat on WhatsApp or open your email app and I\'ll reply shortly.';
+            }
+            if (resultMeta) {
+                resultMeta.hidden = false;
+                resultMeta.textContent = `From: ${name} (${email}) | ${company}`;
+            }
+            if (resultWaBtn) {
+                resultWaBtn.href = waUrl;
+            }
+            if (resultMailtoLink) {
+                resultMailtoLink.hidden = success;
+                resultMailtoLink.href = mailtoUrl;
+            }
+            if (resultCloseBtn) {
+                resultCloseBtn.textContent = success ? 'Close' : 'Edit message';
+            }
+
+            resultScreen.hidden = false;
+            requestAnimationFrame(() => {
+                resultScreen.classList.add('is-open');
+                if (resultTitle) resultTitle.focus();
+            });
+        };
+
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = contactForm.querySelector('button[type="submit"]');
@@ -231,40 +302,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const mailtoUrl = `mailto:anil.patelit8266@gmail.com?subject=${encodeURIComponent(`Portfolio Inquiry from ${name || 'Visitor'}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany/Project: ${company}\n\nMessage:\n${message}`)}`;
             const waUrl = `https://wa.me/918160333948?text=${encodeURIComponent(`Hi Anil,\nName: ${name}\nEmail: ${email}\nCompany/Project: ${company}\nMessage: ${message}`)}`;
 
-            const showFallback = (reason) => {
-                if (!statusEl) return;
-                statusEl.hidden = false;
-                statusEl.textContent = '';
-                statusEl.className = 'form-status form-status--error';
-
-                const heading = document.createElement('strong');
-                heading.textContent = reason;
-                const info = document.createElement('p');
-                info.style.marginTop = '6px';
-                info.textContent = `From: ${name} (${email}) — choose a direct option below to send immediately:`;
-
-                const actions = document.createElement('div');
-                actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;';
-
-                const mailLink = document.createElement('a');
-                mailLink.href = mailtoUrl;
-                mailLink.className = 'btn';
-                mailLink.textContent = 'Open in Email App';
-
-                const waLink = document.createElement('a');
-                waLink.href = waUrl;
-                waLink.target = '_blank';
-                waLink.rel = 'noopener noreferrer';
-                waLink.className = 'btn btn--secondary';
-                waLink.textContent = 'Send via WhatsApp';
-
-                actions.appendChild(mailLink);
-                actions.appendChild(waLink);
-                statusEl.appendChild(heading);
-                statusEl.appendChild(info);
-                statusEl.appendChild(actions);
-            };
-
             try {
                 const response = await fetch('https://formsubmit.co/ajax/anil.patelit8266@gmail.com', {
                     method: 'POST',
@@ -276,30 +313,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 const result = await response.json();
 
-                if (statusEl) {
-                    statusEl.hidden = false;
-                    statusEl.textContent = '';
-                    if (response.ok && (result.success === 'true' || result.success === true)) {
-                        statusEl.className = 'form-status form-status--success';
-                        const title = document.createElement('strong');
-                        title.textContent = 'Message sent to Anil Patel!';
-                        const summary = document.createElement('p');
-                        summary.style.marginTop = '8px';
-                        summary.textContent = `Submitted by: ${name} (${email}) | Company/Project: ${company}`;
-                        const msgLine = document.createElement('p');
-                        msgLine.style.marginTop = '4px';
-                        msgLine.textContent = `Message: ${message}`;
-                        statusEl.appendChild(title);
-                        statusEl.appendChild(summary);
-                        statusEl.appendChild(msgLine);
-                        contactForm.reset();
-                    } else {
-                        showFallback(result.message || 'Form service needs activation or is unavailable.');
-                    }
+                if (response.ok && (result.success === 'true' || result.success === true)) {
+                    if (statusEl) statusEl.hidden = true;
+                    openResultScreen({ success: true, name, email, company, message, mailtoUrl, waUrl });
+                    contactForm.reset();
+                } else {
+                    openResultScreen({ success: false, name, email, company, message, mailtoUrl, waUrl });
                 }
             } catch (err) {
-                showFallback('Direct form delivery was blocked by network/browser settings.');
-                window.location.href = mailtoUrl;
+                openResultScreen({ success: false, name, email, company, message, mailtoUrl, waUrl });
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;

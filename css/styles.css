@@ -2661,3 +2661,134 @@ button,
     flex-shrink: 0;
   }
 }
+/* Contact Form Submission Result Screen */
+.form-result-screen[hidden] {
+  display: none;
+}
+
+.form-result-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 10, 15, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  transition: opacity var(--t-ui) var(--ease-out);
+}
+
+.form-result-screen.is-open {
+  opacity: 1;
+}
+
+.form-result-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  transition: transform var(--t-reveal) var(--ease-out), opacity var(--t-reveal) var(--ease-out);
+}
+
+.form-result-screen.is-open .form-result-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.form-result-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.form-result-screen.is-success .form-result-icon {
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #34d399;
+}
+
+.form-result-screen.is-error .form-result-icon {
+  background: rgba(248, 113, 113, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+.form-result-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--violet-bright);
+  margin-bottom: 12px;
+}
+
+.form-result-title {
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.form-result-copy {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.form-result-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.form-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-result-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.form-result-text-link {
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color var(--t-ui) var(--ease-out);
+}
+
+.form-result-text-link:hover {
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .form-result-card {
+    padding: 24px;
+  }
+}

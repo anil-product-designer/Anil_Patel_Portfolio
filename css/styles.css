@@ -337,14 +337,14 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: transparent;
-  color: var(--text-muted);
+  background-color: rgba(124, 58, 237, 0.16);
+  color: var(--text);
   padding: 8px 16px;
   border-radius: 9999px; /* Pill shape */
   font-weight: 500;
   font-size: 0.875rem;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(168, 85, 247, 0.45);
   gap: 6px;
 }
 
@@ -670,12 +670,13 @@ ul {
 }
 
 .section-title {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--violet-bright);
-  margin-bottom: var(--space-64);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: var(--space-48);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1215,14 +1216,23 @@ ul {
 }
 
 .about-hero__body {
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 20px;
+  max-width: 720px;
+}
+
+.about-hero__body--lead {
   font-family: 'Fraunces', serif;
   font-weight: 300;
   font-style: italic;
   font-size: clamp(20px, 1.4vw, 24px);
-  color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 20px;
-  max-width: 800px;
+  color: var(--text);
+  line-height: 1.65;
 }
 
 .about-hero__image {
@@ -2495,4 +2505,28 @@ button,
   color: var(--text);
   border-color: var(--violet-bright);
   background: rgba(124, 58, 237, 0.2);
+}
+
+/* Plain-text Hero Tags (below CTAs) */
+.hero__tags--plain {
+  margin-top: 24px;
+  margin-bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero__tags--plain .hero__tag {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.hero__tag-sep {
+  color: var(--violet-bright);
+  opacity: 0.6;
 }

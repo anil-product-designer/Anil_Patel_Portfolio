@@ -1,12 +1,17 @@
 /* ==========================================================================
-   FINAL BACKGROUND ART DIRECTION — VERTICAL PURPLE HALFTONE CINEMATIC GRADIENT
-   Continuous top-to-bottom electric violet -> deep plum -> charcoal -> black,
-   with fine halftone dot matrix, oversized diagonal architectural planes,
-   and subtle horizontal divisions across all 9 active pages.
+   MASTER DESIGN SYSTEM — CINEMATIC PURPLE GRADIENT BACKGROUND
+   Lightweight, GPU-composited layered CSS gradients + architectural geometry.
+   No heavy full-screen blur filters or WebGL overhead.
    ========================================================================== */
 
 :root {
-  --cbg-base: #040407;
+  --cbg-base: #06060b;
+  --cbg-violet-core: rgba(124, 58, 237, 0.48);
+  --cbg-violet-mid: rgba(139, 92, 246, 0.24);
+  --cbg-violet-deep: rgba(91, 33, 182, 0.24);
+  --cbg-grid-line: rgba(168, 85, 247, 0.06);
+  --cbg-diag-line: rgba(192, 132, 252, 0.20);
+  --cbg-plane-fill: rgba(124, 58, 237, 0.14);
   --cbg-px: 0px;
   --cbg-py: 0px;
   --cbg-scroll: 0px;
@@ -32,12 +37,12 @@ nav {
   z-index: 1100 !important;
 }
 
-/* Hide legacy canvas */
+/* Hide legacy canvas when cinematic CSS background is active */
 #architectural-bg.architectural-bg {
   display: none !important;
 }
 
-/* Fixed Full-Viewport Cinematic Background */
+/* Reusable Fixed Background Container */
 .cinematic-bg {
   position: fixed;
   inset: 0;
@@ -49,56 +54,37 @@ nav {
   background-color: var(--cbg-base);
 }
 
-/* 1. Continuous Vertical Top-to-Bottom Purple Gradient */
+/* Layer 1: Upper-Right / Upper-Central Radial Purple Illumination + Deep Lower Atmosphere */
 .cinematic-bg__glow {
   position: absolute;
-  inset: -4% 0;
+  inset: -8%;
   background-image:
-    linear-gradient(
-      180deg,
-      rgba(124, 58, 237, 0.72) 0%,
-      rgba(109, 40, 217, 0.56) 14%,
-      rgba(76, 29, 149, 0.44) 30%,
-      rgba(46, 16, 101, 0.34) 46%,
-      rgba(22, 12, 42, 0.55) 64%,
-      rgba(9, 7, 15, 0.92) 82%,
-      #040407 100%
-    ),
-    radial-gradient(ellipse 120% 38% at 50% 0%, rgba(168, 85, 247, 0.38) 0%, rgba(124, 58, 237, 0.14) 55%, transparent 85%);
-  transform: translate3d(0, calc(var(--cbg-scroll) * -0.06), 0);
+    radial-gradient(ellipse 68% 54% at 78% 12%, var(--cbg-violet-core) 0%, var(--cbg-violet-mid) 38%, rgba(6, 6, 11, 0) 74%),
+    radial-gradient(circle 44% at 18% 80%, var(--cbg-violet-deep) 0%, rgba(6, 6, 11, 0) 70%),
+    linear-gradient(180deg, rgba(16, 12, 28, 0.35) 0%, rgba(6, 6, 11, 0.92) 72%, #050509 100%);
+  transform: translate3d(calc(var(--cbg-px) * 0.5), calc(var(--cbg-py) * 0.5 + var(--cbg-scroll) * -0.15), 0);
   will-change: transform;
+  animation: cbgAmbientDrift 24s ease-in-out infinite alternate;
 }
 
-/* 2. Fine Halftone Dot Texture (most visible in upper-middle, fades toward bottom) */
+/* Layer 2: Subtle Architectural Grid Lines (masked so edges dissolve smoothly) */
 .cinematic-bg__grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(233, 213, 255, 0.24) 1px, transparent 1.15px);
-  background-size: 12px 12px;
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.28) 0%,
-    rgba(0, 0, 0, 0.85) 22%,
-    rgba(0, 0, 0, 0.95) 42%,
-    rgba(0, 0, 0, 0.35) 64%,
-    transparent 84%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.28) 0%,
-    rgba(0, 0, 0, 0.85) 22%,
-    rgba(0, 0, 0, 0.95) 42%,
-    rgba(0, 0, 0, 0.35) 64%,
-    transparent 84%
-  );
-  transform: translate3d(calc(var(--cbg-px) * 0.15), calc(var(--cbg-py) * 0.15), 0);
+  background-image:
+    linear-gradient(to right, var(--cbg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cbg-grid-line) 1px, transparent 1px);
+  background-size: 88px 88px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 68% 24%, #000 10%, rgba(0, 0, 0, 0.35) 55%, transparent 90%);
+  mask-image: radial-gradient(ellipse 85% 75% at 68% 24%, #000 10%, rgba(0, 0, 0, 0.35) 55%, transparent 90%);
+  transform: translate3d(calc(var(--cbg-px) * 0.25), calc(var(--cbg-py) * 0.25), 0);
 }
 
-/* 3. Oversized Diagonal Translucent Polygon Surfaces & Architectural Lines */
+/* Layer 3: Translucent Diagonal Geometric Planes & Intersecting Lines */
 .cinematic-bg__planes {
   position: absolute;
-  inset: -4%;
-  transform: translate3d(calc(var(--cbg-px) * -0.25), calc(var(--cbg-py) * -0.25 + var(--cbg-scroll) * 0.08), 0);
+  inset: -6%;
+  transform: translate3d(calc(var(--cbg-px) * -0.35), calc(var(--cbg-py) * -0.35 + var(--cbg-scroll) * 0.1), 0);
   will-change: transform;
 }
 
@@ -107,52 +93,34 @@ nav {
   inset: 0;
 }
 
-/* Primary oversized diagonal plane */
 .cinematic-bg__plane--primary {
-  background: linear-gradient(155deg, rgba(168, 85, 247, 0.13) 0%, rgba(124, 58, 237, 0.05) 48%, transparent 78%);
-  clip-path: polygon(46% 0%, 100% 0%, 100% 78%, 12% 100%);
+  background: linear-gradient(128deg, rgba(139, 92, 246, 0.14) 0%, rgba(168, 85, 247, 0.05) 45%, transparent 72%);
+  clip-path: polygon(52% 0%, 100% 0%, 100% 74%, 26% 100%);
 }
 
-/* Secondary layered architectural plane */
 .cinematic-bg__plane--secondary {
-  background: linear-gradient(170deg, rgba(192, 132, 252, 0.08) 0%, rgba(76, 29, 149, 0.06) 50%, transparent 82%);
-  clip-path: polygon(0% 18%, 62% 0%, 100% 34%, 100% 100%, 0% 100%);
+  background: linear-gradient(142deg, rgba(168, 85, 247, 0.10) 0%, transparent 62%);
+  clip-path: polygon(68% 0%, 100% 16%, 100% 94%, 42% 100%);
 }
 
-/* Thin intersecting architectural outlines + subtle horizontal divisions */
 .cinematic-bg__plane--lines::before,
 .cinematic-bg__plane--lines::after {
   content: '';
   position: absolute;
-  left: -15%;
-  right: -15%;
+  inset: -20%;
+  background: linear-gradient(to right, transparent, var(--cbg-diag-line), transparent);
   height: 1px;
-  background: linear-gradient(90deg, transparent 5%, rgba(216, 180, 254, 0.18) 35%, rgba(168, 85, 247, 0.22) 65%, transparent 95%);
-}
-
-.cinematic-bg__plane--lines::before {
-  top: 34%;
-  transform: rotate(-19deg);
+  top: 28%;
+  transform: rotate(-28deg);
 }
 
 .cinematic-bg__plane--lines::after {
-  top: 64%;
-  transform: rotate(14deg);
-  opacity: 0.7;
+  top: 62%;
+  opacity: 0.65;
+  transform: rotate(22deg);
 }
 
-/* Subtle horizontal architectural division */
-.cinematic-bg__planes::after {
-  content: '';
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 48%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.12) 25%, rgba(192, 132, 252, 0.12) 75%, transparent);
-}
-
-/* Transparent Section Surfaces so the vertical gradient flows continuously */
+/* Smooth Section Transitions (avoid abrupt solid blocks over the gradient) */
 section,
 .hero,
 .about,
@@ -179,63 +147,71 @@ section,
 .tool-card,
 .nav-project-card,
 .decision-media-placeholder {
-  background-color: rgba(12, 10, 22, 0.72);
+  background-color: rgba(14, 14, 24, 0.68);
+}
+
+@keyframes cbgAmbientDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.03);
+  }
 }
 
 /* ==========================================================================
-   Responsive Adaptation (Vertical Direction + Visible Halftone on All Devices)
+   Responsive Composition (Adapts Independently Across Breakpoints)
    ========================================================================== */
 
-/* Tablet <= 1024px */
-@media (max-width: 1024px) {
-  .cinematic-bg__grid {
-    background-size: 10px 10px;
+/* Ultra-wide >= 1600px */
+@media (min-width: 1600px) {
+  .cinematic-bg__glow {
+    background-image:
+      radial-gradient(ellipse 62% 52% at 76% 14%, rgba(124, 58, 237, 0.30) 0%, rgba(109, 40, 217, 0.14) 38%, rgba(6, 6, 11, 0) 74%),
+      radial-gradient(circle 40% at 16% 78%, var(--cbg-violet-deep) 0%, rgba(6, 6, 11, 0) 70%),
+      linear-gradient(180deg, rgba(16, 12, 28, 0.35) 0%, rgba(6, 6, 11, 0.92) 72%, #050509 100%);
   }
-  .cinematic-bg__plane--primary {
-    clip-path: polygon(34% 0%, 100% 0%, 100% 74%, 6% 96%);
+  .cinematic-bg__grid {
+    background-size: 96px 96px;
   }
 }
 
-/* Mobile <= 768px (keeps vertical gradient + fine halftone dot matrix visible) */
+/* Tablet <= 1024px */
+@media (max-width: 1024px) {
+  .cinematic-bg__glow {
+    background-image:
+      radial-gradient(ellipse 82% 50% at 72% 10%, rgba(124, 58, 237, 0.25) 0%, rgba(109, 40, 217, 0.12) 40%, rgba(6, 6, 11, 0) 76%),
+      radial-gradient(circle 50% at 18% 82%, rgba(76, 29, 149, 0.12) 0%, rgba(6, 6, 11, 0) 70%),
+      linear-gradient(180deg, rgba(16, 12, 28, 0.3) 0%, rgba(6, 6, 11, 0.94) 70%, #050509 100%);
+  }
+  .cinematic-bg__grid {
+    background-size: 72px 72px;
+  }
+  .cinematic-bg__plane--primary {
+    clip-path: polygon(42% 0%, 100% 0%, 100% 68%, 18% 100%);
+  }
+}
+
+/* Mobile <= 768px (clean top-down radial glow + subtle diagonal sheen) */
 @media (max-width: 768px) {
   .cinematic-bg__glow {
     background-image:
-      linear-gradient(
-        180deg,
-        rgba(124, 58, 237, 0.68) 0%,
-        rgba(109, 40, 217, 0.50) 16%,
-        rgba(76, 29, 149, 0.38) 32%,
-        rgba(38, 15, 82, 0.30) 48%,
-        rgba(14, 9, 26, 0.78) 68%,
-        #040407 94%
-      ),
-      radial-gradient(ellipse 130% 34% at 50% 0%, rgba(168, 85, 247, 0.34) 0%, transparent 80%);
+      radial-gradient(ellipse 115% 44% at 60% 0%, rgba(124, 58, 237, 0.42) 0%, rgba(139, 92, 246, 0.16) 46%, rgba(6, 6, 11, 0) 80%),
+      radial-gradient(circle 60% at 15% 85%, rgba(91, 33, 182, 0.18) 0%, rgba(6, 6, 11, 0) 72%),
+      linear-gradient(180deg, rgba(16, 12, 28, 0.25) 0%, rgba(6, 6, 11, 0.94) 68%, #050509 100%);
   }
   .cinematic-bg__grid {
-    background-image: radial-gradient(circle, rgba(233, 213, 255, 0.22) 0.9px, transparent 1.1px);
-    background-size: 9px 9px;
-    -webkit-mask-image: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.32) 0%,
-      rgba(0, 0, 0, 0.90) 20%,
-      rgba(0, 0, 0, 0.90) 46%,
-      rgba(0, 0, 0, 0.25) 68%,
-      transparent 86%
-    );
-    mask-image: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.32) 0%,
-      rgba(0, 0, 0, 0.90) 20%,
-      rgba(0, 0, 0, 0.90) 46%,
-      rgba(0, 0, 0, 0.25) 68%,
-      transparent 86%
-    );
+    background-size: 56px 56px;
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(ellipse 95% 55% at 50% 12%, #000 5%, transparent 82%);
+    mask-image: radial-gradient(ellipse 95% 55% at 50% 12%, #000 5%, transparent 82%);
   }
   .cinematic-bg__plane--primary {
-    clip-path: polygon(22% 0%, 100% 0%, 100% 62%, 0% 88%);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.10) 0%, transparent 65%);
+    clip-path: polygon(35% 0%, 100% 0%, 100% 58%, 5% 92%);
   }
   .cinematic-bg__plane--secondary {
-    clip-path: polygon(0% 24%, 76% 0%, 100% 42%, 100% 100%, 0% 100%);
+    display: none;
   }
 }
 
@@ -244,6 +220,7 @@ section,
   .cinematic-bg__glow,
   .cinematic-bg__grid,
   .cinematic-bg__planes {
+    animation: none !important;
     transform: none !important;
   }
 }

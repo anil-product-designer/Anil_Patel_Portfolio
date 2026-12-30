@@ -394,3 +394,56 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* 9. Unified Case Study Icon & Arrow Alignment */
+.integration-icon,
+.integration-arrow,
+.chain-arrow,
+.flow-arrow,
+.benefit-arrow,
+.flow-item-icon,
+.kpi-icon,
+.mono-icon,
+.ia-icon,
+.edge-icon,
+.psych-icon,
+.benefit-icon,
+.dem-icon,
+.impact-icon,
+.ai-pipe-icon,
+.chaos-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.integration-icon svg,
+.flow-item-icon svg,
+.kpi-icon svg,
+.mono-icon svg,
+.ia-icon svg,
+.edge-icon svg,
+.psych-icon svg,
+.benefit-icon svg,
+.dem-icon svg,
+.impact-icon svg,
+.ai-pipe-icon svg,
+.chaos-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+  display: block;
+}
+
+.integration-arrow svg,
+.chain-arrow svg,
+.flow-arrow svg,
+.benefit-arrow svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+  display: block;
+}

@@ -845,7 +845,7 @@ ul {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .testimonials__header-text,
@@ -882,9 +882,16 @@ ul {
 .testimonials__controls {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 16px;
   margin-top: 24px;
+}
+
+.testimonials__arrows {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .testimonials__nav-btn {
@@ -928,7 +935,7 @@ ul {
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 4px 0 12px;
+  padding: 20px 0 12px;
 }
 
 .testimonials__carousel::-webkit-scrollbar {
@@ -942,13 +949,14 @@ ul {
 }
 
 .testimonial-card {
-  width: clamp(300px, calc((min(100vw - 2 * var(--px), var(--max) - 2 * var(--px)) - 48px) / 3.18), 380px);
+  position: relative;
+  width: clamp(320px, calc((min(100vw - 2 * var(--px), var(--max) - 2 * var(--px)) - 48px) / 2.65), 440px);
   flex-shrink: 0;
   scroll-snap-align: start;
   background: var(--bg2);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 28px;
+  padding: 32px 28px 28px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -962,6 +970,20 @@ ul {
     transform: translateY(-3px);
     border-color: rgba(168, 85, 247, 0.35);
   }
+}
+
+.testimonial__quote-mark {
+  position: absolute;
+  top: -11px;
+  right: 24px;
+  padding: 0 8px;
+  background: var(--bg);
+  border-radius: 6px;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
 .testimonial__accent-line {
@@ -1030,7 +1052,7 @@ ul {
 .testimonials__dots {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
 }
 
@@ -1065,7 +1087,7 @@ ul {
 
 @media (max-width: 600px) {
   .testimonials__header {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   .testimonials__carousel {
@@ -1082,7 +1104,7 @@ ul {
   .testimonial-card {
     width: calc(100vw - 56px);
     scroll-snap-align: center;
-    padding: 24px;
+    padding: 32px 24px 24px;
   }
 }
 @keyframes scrollMarquee {

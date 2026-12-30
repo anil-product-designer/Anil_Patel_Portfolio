@@ -117,13 +117,56 @@ body > nav {
   inset: 0;
   background: linear-gradient(
     180deg,
-    #8128E8 0%,
-    #54139B 10%,
-    #210D35 26%,
-    #100A16 48%,
+    #54139B 0%,
+    #210D35 22%,
+    #100A16 46%,
     #08070D 72%,
     #08070D 100%
   );
+}
+
+/* Flowing River-Water Purple Wave Layers */
+.cinematic-bg__waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 52vh;
+  min-height: 320px;
+  max-height: 540px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cinematic-bg__wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.cinematic-bg__wave--1 {
+  animation: riverWaveFlow 22s linear infinite;
+}
+
+.cinematic-bg__wave--2 {
+  animation: riverWaveFlowReverse 30s linear infinite;
+}
+
+.cinematic-bg__wave--3 {
+  animation: riverWaveFlow 38s linear infinite;
+}
+
+@keyframes riverWaveFlow {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes riverWaveFlowReverse {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 /* Subtle, Evenly Spaced Tiny Circular Halftone Dots (concentrated in upper-middle) */
@@ -209,7 +252,9 @@ section,
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .cinematic-bg__halftone {
+  .cinematic-bg__halftone,
+  .cinematic-bg__wave {
+    animation: none !important;
     transform: none !important;
   }
 }

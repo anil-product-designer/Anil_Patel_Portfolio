@@ -167,10 +167,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const dotsContainer = document.getElementById('testimonialDots');
 
     if (carousel && track && TESTIMONIAL_DATA.length > 0) {
-        TESTIMONIAL_DATA.forEach((t, index) => {
+        const buildCard = (t, index, isClone = false) => {
             const card = document.createElement('article');
             card.className = 'testimonial-card';
             card.setAttribute('data-index', String(index));
+            if (isClone) card.setAttribute('aria-hidden', 'true');
             card.innerHTML = `
                 <span class="testimonial__quote-mark" aria-hidden="true">
                     <svg width="24" height="18" viewBox="0 0 24 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9.6 0H1.6C0.72 0 0 0.72 0 1.6V9.6C0 10.48 0.72 11.2 1.6 11.2H6.4L3.2 17.6H7.2L10.4 11.2V1.6C10.4 0.72 9.68 0 9.6 0ZM22.4 0H14.4C13.52 0 12.8 0.72 12.8 1.6V9.6C12.8 10.48 13.52 11.2 14.4 11.2H19.2L16 17.6H20L23.2 11.2V1.6C23.2 0.72 22.48 0 22.4 0Z"/></svg>
@@ -179,14 +180,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h3 class="testimonial__headline">${t.headline}</h3>
                 <p class="testimonial__desc">"${t.description}"</p>
                 <div class="testimonial__author">
-                    <img src="${t.avatar}" alt="${t.name}" class="testimonial__avatar" loading="lazy" draggable="false">
+                    <img src="${t.avatar}" alt="${isClone ? '' : t.name}" class="testimonial__avatar" loading="lazy" draggable="false">
                     <div class="testimonial__author-meta">
                         <span class="testimonial__name">${t.name}</span>
                         <span class="testimonial__role">${t.role}</span>
                     </div>
                 </div>
             `;
-            track.appendChild(card);
+            return card;
+        };
+
+        TESTIMONIAL_DATA.forEach((t, index) => {
+            track.appendChild(buildCard(t, index, false));
 
             if (dotsContainer) {
                 const dot = document.createElement('button');
@@ -199,6 +204,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+        if (!prefersReducedMotion) {
+            TESTIMONIAL_DATA.forEach((t, index) => {
+                track.appendChild(buildCard(t, index, true));
+            });
+        }
+
+        const syncCarouselWidth = () => {
+            if (carousel.clientWidth > 0) {
+                carousel.style.setProperty('--carousel-w', `${carousel.clientWidth}px`);
+            }
+        };
+
         const getStepWidth = () => {
             const firstCard = track.querySelector('.testimonial-card');
             if (!firstCard) return 400;
@@ -207,12 +224,24 @@ document.addEventListener('DOMContentLoaded', () => {
             return firstCard.getBoundingClientRect().width + gap;
         };
 
+        const getLoopWidth = () => getStepWidth() * TESTIMONIAL_DATA.length;
+
+        let isPaused = false;
+        let pauseTimer = null;
+        let scrollAccum = 0;
+
+        const pauseTemporarily = (ms = 2600) => {
+            isPaused = true;
+            if (pauseTimer) clearTimeout(pauseTimer);
+            pauseTimer = setTimeout(() => {
+                isPaused = false;
+            }, ms);
+        };
+
         const updatePagination = () => {
             const step = getStepWidth();
-            const activeIdx = Math.min(
-                TESTIMONIAL_DATA.length - 1,
-                Math.max(0, Math.round(carousel.scrollLeft / step))
-            );
+            const rawIdx = Math.round(carousel.scrollLeft / step);
+            const activeIdx = ((rawIdx % TESTIMONIAL_DATA.length) + TESTIMONIAL_DATA.length) % TESTIMONIAL_DATA.length;
             if (dotsContainer) {
                 dotsContainer.querySelectorAll('.testimonials__dot').forEach((d, i) => {
                     const active = i === activeIdx;
@@ -220,11 +249,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     d.setAttribute('aria-selected', active ? 'true' : 'false');
                 });
             }
-            if (prevBtn) prevBtn.disabled = carousel.scrollLeft <= 4;
-            if (nextBtn) nextBtn.disabled = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
+            if (prefersReducedMotion) {
+                if (prevBtn) prevBtn.disabled = carousel.scrollLeft <= 4;
+                if (nextBtn) nextBtn.disabled = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
+            }
         };
 
         const scrollToCard = (index) => {
+            pauseTemporarily();
             const step = getStepWidth();
             carousel.scrollTo({
                 left: index * step,
@@ -234,8 +266,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (prevBtn) {
             prevBtn.addEventListener('click', () => {
+                pauseTemporarily();
+                const step = getStepWidth();
+                if (!prefersReducedMotion && carousel.scrollLeft <= 4) {
+                    carousel.scrollLeft = getLoopWidth();
+                }
                 carousel.scrollBy({
-                    left: -getStepWidth(),
+                    left: -step,
                     behavior: prefersReducedMotion ? 'auto' : 'smooth'
                 });
             });
@@ -243,16 +280,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (nextBtn) {
             nextBtn.addEventListener('click', () => {
+                pauseTemporarily();
+                const step = getStepWidth();
+                const loopW = getLoopWidth();
+                if (!prefersReducedMotion && carousel.scrollLeft >= loopW - 4) {
+                    carousel.scrollLeft = carousel.scrollLeft - loopW;
+                }
                 carousel.scrollBy({
-                    left: getStepWidth(),
+                    left: step,
                     behavior: prefersReducedMotion ? 'auto' : 'smooth'
                 });
             });
         }
 
+        carousel.addEventListener('mouseenter', () => { isPaused = true; });
+        carousel.addEventListener('mouseleave', () => { isPaused = false; });
+        carousel.addEventListener('focusin', () => { isPaused = true; });
+        carousel.addEventListener('focusout', () => { isPaused = false; });
+        carousel.addEventListener('touchstart', () => pauseTemporarily(3500), { passive: true });
+
         carousel.addEventListener('scroll', updatePagination, { passive: true });
-        window.addEventListener('resize', updatePagination, { passive: true });
+        window.addEventListener('resize', () => {
+            syncCarouselWidth();
+            updatePagination();
+        }, { passive: true });
+
+        syncCarouselWidth();
         updatePagination();
+
+        if (!prefersReducedMotion) {
+            const stepMarquee = () => {
+                if (!isPaused) {
+                    scrollAccum += 0.45;
+                    if (scrollAccum >= 1) {
+                        const px = Math.floor(scrollAccum);
+                        scrollAccum -= px;
+                        const loopW = getLoopWidth();
+                        if (loopW > 0 && carousel.scrollLeft + px >= loopW) {
+                            carousel.scrollLeft = (carousel.scrollLeft + px) - loopW;
+                        } else {
+                            carousel.scrollLeft += px;
+                        }
+                    }
+                }
+                requestAnimationFrame(stepMarquee);
+            };
+            requestAnimationFrame(stepMarquee);
+        }
     }
 
     // Contact Form Submission (FormSubmit -> anil.patelit8266@gmail.com) + WhatsApp Pre-fill

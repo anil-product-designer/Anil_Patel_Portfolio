@@ -233,7 +233,6 @@ section,
 .specialization-card,
 .work-style-card,
 .tool-card,
-.contact-form,
 .form-result-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 13, 27, 0.60) 100%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(160%);

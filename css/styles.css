@@ -1233,11 +1233,13 @@ ul {
   border-right: 1px solid var(--line);
 }
 
+.info-group h2,
 .info-group h4 {
   font-family: 'DM Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   color: var(--violet-bright);
   margin-bottom: 8px;
 }
@@ -1261,13 +1263,17 @@ ul {
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-24);
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
 }
 
 .form-group label {
@@ -2326,6 +2332,20 @@ ul {
 
   .contact-page__title {
     font-size: clamp(36px, 10vw, 60px);
+  }
+
+  .contact-page {
+    padding-top: calc(var(--nav-height) + var(--space-48)) !important;
+  }
+
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

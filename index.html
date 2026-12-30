@@ -302,15 +302,29 @@
     </section>
 
     <!-- Testimonials Section -->
-    <section class="testimonials">
+    <section class="testimonials" aria-labelledby="testimonials-heading">
         <div class="container">
-            <h2 class="section-title reveal">Testimonials</h2>
+            <div class="testimonials__header reveal">
+                <div class="testimonials__heading-group">
+                    <p class="testimonials__eyebrow">KIND WORDS</p>
+                    <h2 id="testimonials-heading" class="section-title testimonials__title">What people say about <span class="testimonials__accent">working with me.</span></h2>
+                </div>
+                <div class="testimonials__controls">
+                    <button type="button" class="testimonials__nav-btn" id="testimonialPrev" aria-label="Previous testimonial">
+                        <svg class="icon-sm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <button type="button" class="testimonials__nav-btn" id="testimonialNext" aria-label="Next testimonial">
+                        <svg class="icon-sm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+            </div>
             <div class="testimonials__wrapper reveal">
                 <div class="testimonials__carousel" id="testimonialCarousel">
                     <div class="testimonials__track" id="testimonialTrack">
                         <!-- Cards will be injected by JS -->
                     </div>
                 </div>
+                <div class="testimonials__dots" id="testimonialDots" role="tablist" aria-label="Testimonial slides"></div>
             </div>
         </div>
     </section>

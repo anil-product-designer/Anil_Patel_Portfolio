@@ -124,59 +124,132 @@ document.addEventListener('DOMContentLoaded', () => {
         counters.forEach(counter => counterObserver.observe(counter));
     }
 
-    // Testimonial Carousel
+    // Editorial Testimonials Carousel (No Autoplay)
     const TESTIMONIAL_DATA = [
         {
             id: 1,
-            name: "Hardik Soni",
-            role: "Founder & Architect",
-            avatar: "https://ui-avatars.com/api/?name=Hardik+Soni&background=4c1d95&color=ddd6fe&size=200&bold=true",
-            description: "Anil brings rare clarity to complex design problems. Beyond his strong UI/UX craft and user research, his structured product thinking elevated both our SaaS tools and multiple architecture websites we shipped across India."
-        },
-        {
-            id: 2,
             name: "Sangeet Gupta",
             role: "Co-Founder & Product Manager",
+            headline: "Turning ambiguity into clear product experiences.",
             avatar: "https://ui-avatars.com/api/?name=Sangeet+Gupta&background=312e81&color=c4b5fd&size=200&bold=true",
             description: "Working with Anil as our sole Product Designer, we took four products from initial goals to launch. He absorbs business context quickly, translates ambiguous requirements into clean flows, and consistently ships thoughtful experiences."
         },
         {
-            id: 3,
+            id: 2,
             name: "Jaydeep",
             role: "Frontend Developer",
+            headline: "Design decisions developers could build on.",
             avatar: "https://ui-avatars.com/api/?name=Jaydeep&background=1e1b4b&color=a78bfa&size=200&bold=true",
             description: "Anil's design system and developer handoff made frontend execution effortless. Every component, token, and edge case was clearly documented, helping us ship four products faster without guesswork."
         },
         {
-            id: 4,
+            id: 3,
             name: "Dhruvin",
             role: "Backend Developer",
+            headline: "Connecting product thinking with technical execution.",
             avatar: "https://ui-avatars.com/api/?name=Dhruvin&background=1e1b4b&color=a78bfa&size=200&bold=true",
             description: "Collaborating with Anil bridged the gap between product requirements and technical architecture. He translated stakeholder goals into structured workflows and stayed closely involved through testing and launch."
+        },
+        {
+            id: 4,
+            name: "Hardik Soni",
+            role: "Founder & Architect",
+            headline: "Structured product thinking across SaaS and web.",
+            avatar: "https://ui-avatars.com/api/?name=Hardik+Soni&background=4c1d95&color=ddd6fe&size=200&bold=true",
+            description: "Anil brings rare clarity to complex design problems. Beyond his strong UI/UX craft and user research, his structured product thinking elevated both our SaaS tools and multiple architecture websites we shipped across India."
         }
     ];
 
+    const carousel = document.getElementById('testimonialCarousel');
     const track = document.getElementById('testimonialTrack');
+    const prevBtn = document.getElementById('testimonialPrev');
+    const nextBtn = document.getElementById('testimonialNext');
+    const dotsContainer = document.getElementById('testimonialDots');
 
-    if (track && TESTIMONIAL_DATA.length > 0) {
-        // Duplicate data to create a seamless infinite scrolling loop
-        const duplicatedData = [...TESTIMONIAL_DATA, ...TESTIMONIAL_DATA];
-
-        duplicatedData.forEach((t, index) => {
-            const card = document.createElement('div');
+    if (carousel && track && TESTIMONIAL_DATA.length > 0) {
+        TESTIMONIAL_DATA.forEach((t, index) => {
+            const card = document.createElement('article');
             card.className = 'testimonial-card';
+            card.setAttribute('data-index', String(index));
             card.innerHTML = `
-                <img src="${t.avatar}" alt="${t.name}" class="testimonial__avatar" draggable="false">
-                <h3 class="testimonial__name">${t.name}</h3>
-                <p class="testimonial__role">${t.role}</p>
+                <span class="testimonial__accent-line" aria-hidden="true"></span>
+                <h3 class="testimonial__headline">${t.headline}</h3>
                 <p class="testimonial__desc">"${t.description}"</p>
+                <div class="testimonial__author">
+                    <img src="${t.avatar}" alt="${t.name}" class="testimonial__avatar" loading="lazy" draggable="false">
+                    <div class="testimonial__author-meta">
+                        <span class="testimonial__name">${t.name}</span>
+                        <span class="testimonial__role">${t.role}</span>
+                    </div>
+                </div>
             `;
             track.appendChild(card);
+
+            if (dotsContainer) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = index === 0 ? 'testimonials__dot is-active' : 'testimonials__dot';
+                dot.setAttribute('aria-label', `Go to testimonial ${index + 1} (${t.name})`);
+                dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+                dot.addEventListener('click', () => scrollToCard(index));
+                dotsContainer.appendChild(dot);
+            }
         });
 
-        // Pause animation on hover
-        track.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
-        track.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+        const getStepWidth = () => {
+            const firstCard = track.querySelector('.testimonial-card');
+            if (!firstCard) return 400;
+            const style = window.getComputedStyle(track);
+            const gap = parseFloat(style.columnGap || style.gap || '24') || 24;
+            return firstCard.getBoundingClientRect().width + gap;
+        };
+
+        const updatePagination = () => {
+            const step = getStepWidth();
+            const activeIdx = Math.min(
+                TESTIMONIAL_DATA.length - 1,
+                Math.max(0, Math.round(carousel.scrollLeft / step))
+            );
+            if (dotsContainer) {
+                dotsContainer.querySelectorAll('.testimonials__dot').forEach((d, i) => {
+                    const active = i === activeIdx;
+                    d.classList.toggle('is-active', active);
+                    d.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+            }
+            if (prevBtn) prevBtn.disabled = carousel.scrollLeft <= 4;
+            if (nextBtn) nextBtn.disabled = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
+        };
+
+        const scrollToCard = (index) => {
+            const step = getStepWidth();
+            carousel.scrollTo({
+                left: index * step,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+        };
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                carousel.scrollBy({
+                    left: -getStepWidth(),
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                carousel.scrollBy({
+                    left: getStepWidth(),
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+            });
+        }
+
+        carousel.addEventListener('scroll', updatePagination, { passive: true });
+        window.addEventListener('resize', updatePagination, { passive: true });
+        updatePagination();
     }
 
     // Contact Form Submission (FormSubmit -> anil.patelit8266@gmail.com) + WhatsApp Pre-fill

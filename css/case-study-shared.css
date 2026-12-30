@@ -447,3 +447,61 @@ body {
   stroke-width: 1.75;
   display: block;
 }
+
+
+/* 10. Unified Case Study Header Back Button (Matches Homepage Glass Pill Button) */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  font-family: 'Stage Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  color: #FFFFFF !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(20, 14, 34, 0.56) 100%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 20px rgba(4, 3, 10, 0.30) !important;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    background var(--t-ui) var(--ease-out),
+    border-color var(--t-ui) var(--ease-out),
+    box-shadow var(--t-ui) var(--ease-out) !important;
+}
+
+.back-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .back-btn:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(129, 40, 232, 0.28) 100%) !important;
+    border-color: rgba(233, 213, 255, 0.50) !important;
+    color: #FFFFFF !important;
+  }
+}
+
+.back-btn:active {
+  transform: scale(0.97) !important;
+}
+
+.light-mode .back-btn {
+  color: var(--text, #1a1a1a) !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: var(--line, rgba(124, 58, 237, 0.2)) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+}

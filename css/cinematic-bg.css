@@ -111,18 +111,17 @@ body > nav {
   background-color: var(--cbg-base);
 }
 
-/* Continuous Vertical Gradient (Top 0% -> Bottom 100%) */
+/* Continuous Vertical Gradient (Top 0% -> Bottom 100%, tighter upper purple band) */
 .cinematic-bg__glow {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
     #8128E8 0%,
-    #8128E8 12%,
-    #54139B 30%,
-    #210D35 54%,
-    #100A16 76%,
-    #08070D 92%,
+    #54139B 10%,
+    #210D35 26%,
+    #100A16 48%,
+    #08070D 72%,
     #08070D 100%
   );
 }
@@ -131,23 +130,23 @@ body > nav {
 .cinematic-bg__halftone {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(216, 180, 254, 0.14) 1px, transparent 1.15px);
+  background-image: radial-gradient(circle, rgba(216, 180, 254, 0.12) 1px, transparent 1.15px);
   background-size: 12px 12px;
   -webkit-mask-image: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.15) 0%,
-    rgba(0, 0, 0, 0.85) 22%,
-    rgba(0, 0, 0, 0.90) 40%,
-    rgba(0, 0, 0, 0.25) 62%,
-    transparent 80%
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.80) 14%,
+    rgba(0, 0, 0, 0.70) 26%,
+    rgba(0, 0, 0, 0.18) 44%,
+    transparent 58%
   );
   mask-image: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.15) 0%,
-    rgba(0, 0, 0, 0.85) 22%,
-    rgba(0, 0, 0, 0.90) 40%,
-    rgba(0, 0, 0, 0.25) 62%,
-    transparent 80%
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.80) 14%,
+    rgba(0, 0, 0, 0.70) 26%,
+    rgba(0, 0, 0, 0.18) 44%,
+    transparent 58%
   );
   transform: translate3d(0, calc(var(--cbg-scroll) * -0.04), 0);
 }
@@ -195,16 +194,15 @@ section,
     background: linear-gradient(
       180deg,
       #8128E8 0%,
-      #8128E8 10%,
-      #54139B 28%,
-      #210D35 52%,
-      #100A16 74%,
-      #08070D 92%,
+      #54139B 8%,
+      #210D35 24%,
+      #100A16 46%,
+      #08070D 70%,
       #08070D 100%
     );
   }
   .cinematic-bg__halftone {
-    background-image: radial-gradient(circle, rgba(216, 180, 254, 0.13) 0.9px, transparent 1.1px);
+    background-image: radial-gradient(circle, rgba(216, 180, 254, 0.11) 0.9px, transparent 1.1px);
     background-size: 8px 8px;
   }
 }

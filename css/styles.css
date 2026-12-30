@@ -935,7 +935,7 @@ ul {
   overflow-y: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 20px 0 12px;
+  padding: 4px 0 12px;
 }
 
 @media (min-width: 1600px) {
@@ -979,12 +979,10 @@ ul {
 
 .testimonial__quote-mark {
   position: absolute;
-  top: -11px;
+  top: 24px;
   right: 24px;
-  padding: 0 8px;
-  background: var(--bg);
-  border-radius: 6px;
-  color: var(--text);
+  color: var(--violet-bright);
+  opacity: 0.28;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1007,6 +1005,7 @@ ul {
   letter-spacing: -0.01em;
   color: var(--text);
   margin: 0;
+  padding-right: 48px;
   text-wrap: balance;
 }
 

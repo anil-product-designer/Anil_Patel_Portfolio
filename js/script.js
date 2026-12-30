@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isClone) card.setAttribute('aria-hidden', 'true');
             card.innerHTML = `
                 <span class="testimonial__quote-mark" aria-hidden="true">
-                    <svg width="24" height="18" viewBox="0 0 24 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9.6 0H1.6C0.72 0 0 0.72 0 1.6V9.6C0 10.48 0.72 11.2 1.6 11.2H6.4L3.2 17.6H7.2L10.4 11.2V1.6C10.4 0.72 9.68 0 9.6 0ZM22.4 0H14.4C13.52 0 12.8 0.72 12.8 1.6V9.6C12.8 10.48 13.52 11.2 14.4 11.2H19.2L16 17.6H20L23.2 11.2V1.6C23.2 0.72 22.48 0 22.4 0Z"/></svg>
+                    <svg width="38" height="28" viewBox="0 0 24 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9.6 0H1.6C0.72 0 0 0.72 0 1.6V9.6C0 10.48 0.72 11.2 1.6 11.2H6.4L3.2 17.6H7.2L10.4 11.2V1.6C10.4 0.72 9.68 0 9.6 0ZM22.4 0H14.4C13.52 0 12.8 0.72 12.8 1.6V9.6C12.8 10.48 13.52 11.2 14.4 11.2H19.2L16 17.6H20L23.2 11.2V1.6C23.2 0.72 22.48 0 22.4 0Z"/></svg>
                 </span>
                 <span class="testimonial__accent-line" aria-hidden="true"></span>
                 <h3 class="testimonial__headline">${t.headline}</h3>

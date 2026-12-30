@@ -2091,16 +2091,15 @@ ul {
 
   /* Image on top, content below */
   .hero__image-wrapper {
-    grid-column: span 4;
+    grid-column: 1 / -1;
     justify-self: center;
-    max-width: 200px;
-    order: 2;
+    order: 1;
     margin-bottom: 0;
   }
 
   .hero__content {
-    grid-column: span 4;
-    order: 1;
+    grid-column: 1 / -1;
+    order: 2;
     text-align: left;
   }
 
@@ -2755,23 +2754,34 @@ button,
 @media (max-width: 1023px) {
   .hero .container {
     grid-template-columns: 1fr;
-    row-gap: 36px;
+    row-gap: 24px;
     padding-top: calc(var(--nav-height) + var(--space-48));
     padding-bottom: var(--space-64);
   }
 
-  .hero__content {
-    grid-column: 1 / -1;
-    order: 1;
-    text-align: left;
-  }
-
   .hero__image-wrapper {
     grid-column: 1 / -1;
-    order: 2;
+    order: 1;
     justify-self: center;
     margin-inline: auto;
-    max-width: 240px;
+    width: 280px;
+    height: 280px;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .hero__content {
+    grid-column: 1 / -1;
+    order: 2;
+    text-align: left;
   }
 
   .hero__cta {
@@ -2792,7 +2802,9 @@ button,
   }
 
   .hero__image-wrapper {
-    max-width: 180px;
+    width: 200px;
+    height: 200px;
+    max-width: 200px;
   }
 
   .hero__cta {

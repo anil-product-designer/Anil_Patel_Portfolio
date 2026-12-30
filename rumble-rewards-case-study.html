@@ -202,7 +202,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 0 48px 80px;
+      padding: 104px 48px 80px;
       position: relative;
       overflow: hidden;
     }
@@ -1344,86 +1344,103 @@
     }
 
     @media (max-width: 1024px) {
+      .hero { min-height: auto; padding: 104px 40px 64px; }
+      .hero-phone { opacity: 0.1; right: 32px; width: 180px; }
+
       .platform-grid,
       .problem-grid,
       .role-grid,
       .research-grid,
-      .project-nav-grid { grid-template-columns: 1fr; }
+      .project-nav-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 
       .platform-left,
-      .role-left {
-        padding-right: 0;
-        border-right: none;
+      .role-left,
+      .research-left {
+        padding-right: 0 !important;
+        border-right: none !important;
         border-bottom: 1px solid var(--line);
-        padding-bottom: 48px;
-        margin-bottom: 48px;
+        padding-bottom: 32px !important;
+        margin-bottom: 0 !important;
       }
-      .platform-right { padding-left: 0; }
 
-      .objective-items { grid-template-columns: 1fr 1fr; }
-      .dem-grid { grid-template-columns: 1fr 1fr; }
+      .platform-right,
+      .role-right,
+      .research-right {
+        padding-left: 0 !important;
+      }
+
+      .objective-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dem-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 900px) {
       nav { padding: 16px 24px; }
-      section { padding: 72px 24px; }
-      .hero { padding: 0 24px 60px; }
-      .project-nav-section { padding: 80px 24px; }
+      section { padding: 64px 24px; }
+      .hero { padding: 96px 24px 56px; }
+      .hero-phone { display: none; }
+      .project-nav-section { padding: 64px 24px; }
 
-      .hero-meta { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .hero-meta-item { border-right: none; padding: 0; }
 
-      .decision-card { grid-template-columns: 1fr; gap: 32px; }
+      .decision-card { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       .decision-meta { position: relative; top: 0; }
-      
-      .screen-row { grid-template-columns: 1fr; }
-      .screen-phone { border-right: none; border-bottom: 1px solid var(--line); }
-      
-      .impact-items { grid-template-columns: 1fr; }
-      .learnings-grid { grid-template-columns: 1fr; }
-      
+
+      .screen-row { grid-template-columns: minmax(0, 1fr); }
+      .screen-phone { border-right: none; border-bottom: 1px solid var(--line); padding: 24px; }
+      .screen-content { padding: 24px; }
+
+      .impact-items { grid-template-columns: minmax(0, 1fr); }
+      .learnings-grid { grid-template-columns: minmax(0, 1fr); }
+
       footer { flex-direction: column; gap: 20px; align-items: flex-start; }
       .footer-meta { text-align: left; }
-    }
-
-    @media (max-width: 768px) {
-      .platform-left,
-      .role-left { padding-bottom: 40px; margin-bottom: 0; }
     }
 
     @media (max-width: 600px) {
       nav { padding: 12px 16px; }
       .nav-logo { font-size: 11px; }
       .nav-meta span:not(.nav-tag) { display: none; }
-      section { padding: 60px 16px; }
-      .hero { padding: 0 16px 40px; }
-      
-      .hero-subtitle { font-size: 16px; }
+      section { padding: 48px 16px; }
+      .hero { padding: 88px 16px 48px; }
+
+      .hero-subtitle { font-size: 16px; line-height: 1.6; }
       .hero-stat-num { font-size: 28px; }
-      .hero-meta { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 28px; }
       .hero-meta-item { padding: 0 !important; border: none !important; }
 
       .platform-grid,
       .role-grid,
       .problem-grid,
       .research-grid,
-      .scope-grid { grid-template-columns: 1fr; }
-      
+      .scope-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+
       .platform-left,
       .platform-right,
+      .role-left,
+      .role-right,
       .research-left,
-      .research-right { padding: 0 !important; border: none !important; }
+      .research-right { padding-left: 0 !important; padding-right: 0 !important; }
 
-      .objective-items { grid-template-columns: 1fr 1fr; }
-      .impact-items { grid-template-columns: 1fr; }
-      
-      .decision-card { padding: 24px 0; }
+      .objective-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .dem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .impact-items { grid-template-columns: minmax(0, 1fr); }
+
+      .decision-card { padding: 32px 0; }
       .decision-number { font-size: 40px; }
-      .decision-headline { font-size: 20px; }
-      .impact-summary-text { font-size: 20px; }
-      .problem-card { padding: 20px 16px; }
-      .research-block { padding: 20px 16px; }
-      .scope-block { padding: 20px 16px; }
+      .decision-headline { font-size: 20px; line-height: 1.35; }
+      .impact-summary-text { font-size: 20px; line-height: 1.45; }
+      .problem-card,
+      .research-block,
+      .scope-block,
+      .learning-card,
+      .impact-item { padding: 20px 16px; }
+    }
+
+    @media (max-width: 420px) {
+      .hero-meta,
+      .objective-items,
+      .dem-grid { grid-template-columns: minmax(0, 1fr); }
     }
   
   /* -- BACK BUTTON -------------------- */
@@ -1459,26 +1476,7 @@
   .light-mode .moon-icon { display: inline; }
   .sep { margin: 0 0.35em; opacity: 0.4; font-style: normal; }
 
-  /* -- HERO-META MOBILE OVERRIDE ------ */
-  @media (max-width: 900px) {
-    .hero-meta {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 16px !important;
-    }
-    .hero-meta-item {
-      flex: 1 1 calc(50% - 16px) !important;
-      min-width: 140px !important;
-      padding: 0 !important;
-      border: none !important;
-    }
-    .meta-card {
-      flex: 1 1 calc(50% - 16px) !important;
-      min-width: 140px !important;
-      padding: 16px !important;
-      border: 1px solid var(--border) !important;
-    }
-  }
+  
 
 </style>
 <script src="js/theme.js"></script>

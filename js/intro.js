@@ -181,6 +181,29 @@
   scene.add(lid);
   box(3.2, 0.05, 2.2, alu, 0, 0.025, 1.1, lid);
 
+  // Brand AP logo on laptop lid & intro screen
+  const logoCanvas = document.createElement('canvas');
+  logoCanvas.width = 512;
+  logoCanvas.height = 512;
+  const logoCtx = logoCanvas.getContext('2d');
+  const logoTex = new T.CanvasTexture(logoCanvas);
+  logoTex.encoding = T.sRGBEncoding;
+  logoTex.anisotropy = 8;
+  const logoImg = new Image();
+  logoImg.onload = () => {
+    logoCtx.clearRect(0, 0, 512, 512);
+    logoCtx.drawImage(logoImg, 0, 0, 512, 512);
+    logoTex.needsUpdate = true;
+  };
+  logoImg.src = 'assets/images/ap-logo.svg';
+  const lidLogo = new T.Mesh(
+    new T.PlaneGeometry(0.52, 0.52),
+    new T.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: 0.25, metalness: 0.1, depthWrite: false })
+  );
+  lidLogo.rotation.x = -Math.PI / 2;
+  lidLogo.position.set(0, 0.052, 1.1);
+  lid.add(lidLogo);
+
   const sc = document.createElement('canvas');
   sc.width = 2048;
   sc.height = 1280;
@@ -495,6 +518,11 @@
         g.globalAlpha = 0.13 * (1 - y / 420);
         g.fillRect(x, y, 3, 3);
       }
+    }
+    const logoEase = 1 - (1 - Math.min(1, Math.max(0, S.title * 2))) ** 4;
+    if (logoImg.complete && logoImg.naturalWidth > 0 && logoEase > 0) {
+      g.globalAlpha = logoEase;
+      g.drawImage(logoImg, 1024 - 60, 148 + (1 - logoEase) * 40, 120, 120);
     }
     const line = (txt, font, col, y, d) => {
       const e = 1 - (1 - Math.min(1, Math.max(0, S.title * 2 - d))) ** 4;

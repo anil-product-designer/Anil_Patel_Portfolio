@@ -1197,6 +1197,10 @@ ul {
   min-height: 100vh;
 }
 
+.contact-page--no-header {
+  padding-top: var(--space-96);
+}
+
 .contact-page__title {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
@@ -2336,6 +2340,10 @@ ul {
 
   .contact-page {
     padding-top: calc(var(--nav-height) + var(--space-48)) !important;
+  }
+
+  .contact-page.contact-page--no-header {
+    padding-top: var(--space-48) !important;
   }
 
   .contact-actions {

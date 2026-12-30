@@ -18,7 +18,7 @@ const tools = {
       name: 'Canva',
       tag: 'Graphics',
       color: '#00C4CC',
-      icon: `<img src="https://cdn.simpleicons.org/canva/00C4CC" width="32" height="32" loading="lazy" alt="Canva">`
+      icon: `<img src="https://www.google.com/s2/favicons?domain=canva.com&sz=128" width="32" height="32" loading="lazy" alt="Canva" onerror="this.src='https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@11.15.0/icons/canva.svg';this.classList.add('is-mono');">`
     },
     {
       name: 'Framer',

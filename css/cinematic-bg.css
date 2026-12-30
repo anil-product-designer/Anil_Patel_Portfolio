@@ -22,8 +22,8 @@ body {
   background-color: var(--cbg-base) !important;
 }
 
-/* Keep all page content above .cinematic-bg (z-index: 0) */
-body > *:not(.cinematic-bg):not(script):not(style) {
+/* Keep all page content above .cinematic-bg (z-index: 0) with zero specificity */
+:where(body > *:not(.cinematic-bg):not(script):not(style)) {
   position: relative;
   z-index: 1;
 }
@@ -193,21 +193,20 @@ section,
   }
 }
 
-/* Mobile <= 430px (covers 430px, 390px, 375px, 320px) */
-@media (max-width: 430px) {
+/* Mobile <= 768px (clean top-down radial glow, no harsh diagonal cuts) */
+@media (max-width: 768px) {
   .cinematic-bg__glow {
     background-image:
-      radial-gradient(ellipse 96% 42% at 64% 6%, rgba(124, 58, 237, 0.24) 0%, rgba(109, 40, 217, 0.10) 42%, rgba(6, 6, 11, 0) 78%),
-      linear-gradient(180deg, rgba(16, 12, 28, 0.25) 0%, rgba(6, 6, 11, 0.95) 64%, #050509 100%);
+      radial-gradient(ellipse 110% 40% at 50% 0%, rgba(124, 58, 237, 0.32) 0%, rgba(109, 40, 217, 0.12) 46%, rgba(6, 6, 11, 0) 80%),
+      linear-gradient(180deg, rgba(16, 12, 28, 0.25) 0%, rgba(6, 6, 11, 0.96) 62%, #050509 100%);
   }
   .cinematic-bg__grid {
-    background-size: 56px 56px;
-    opacity: 0.75;
+    background-size: 48px 48px;
+    opacity: 0.45;
+    -webkit-mask-image: radial-gradient(ellipse 90% 45% at 50% 10%, #000 5%, transparent 80%);
+    mask-image: radial-gradient(ellipse 90% 45% at 50% 10%, #000 5%, transparent 80%);
   }
-  .cinematic-bg__plane--primary {
-    clip-path: polygon(24% 0%, 100% 0%, 100% 56%, 0% 88%);
-  }
-  .cinematic-bg__plane--secondary {
+  .cinematic-bg__planes {
     display: none;
   }
 }

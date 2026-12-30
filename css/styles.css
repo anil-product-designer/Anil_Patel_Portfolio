@@ -2759,7 +2759,7 @@ button,
   .hero .container {
     grid-template-columns: 1fr;
     row-gap: 16px;
-    padding-top: calc(var(--nav-height) + var(--space-24));
+    padding-top: var(--space-32);
     padding-bottom: var(--space-48);
   }
 
@@ -2802,7 +2802,7 @@ button,
 
 @media (max-width: 599px) {
   .hero .container {
-    padding-top: calc(var(--nav-height) + var(--space-16));
+    padding-top: var(--space-24);
     padding-bottom: var(--space-32);
   }
 

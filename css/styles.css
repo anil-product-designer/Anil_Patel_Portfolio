@@ -1041,7 +1041,7 @@ ul {
 .testimonial__author-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -1118,26 +1118,14 @@ ul {
   font-family: 'DM Mono', monospace;
   font-size: 0.75rem;
   font-weight: 400;
-  color: var(--violet-bright, #7c3aed);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin: -8px 0 0;
-  opacity: 0.85;
-}
-
-.testimonial__desc {
-  font-family: 'Fraunces', serif;
-  font-style: italic;
-  font-size: 1rem;
+  line-height: 1.4;
   color: var(--text-muted);
-  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
 }
 
 @media (max-width: 768px) {
-  .testimonial-card {
-    padding: 24px;
-    width: 280px;
-  }
   
   .photo-card {
     width: 280px;

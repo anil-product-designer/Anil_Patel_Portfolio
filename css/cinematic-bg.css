@@ -7,6 +7,67 @@
 :root {
   --cbg-base: #08070D;
   --cbg-scroll: 0px;
+  --text-muted: #C4B5D9;
+  --text-dim: #9B8FB2;
+}
+
+/* WCAG AA Contrast Overrides on Purple-to-Black Gradient */
+.nav__logo-text {
+  color: #FFFFFF !important;
+}
+
+.nav__link {
+  color: #F5F3FF !important;
+}
+
+.nav__link:hover,
+.nav__link--active {
+  color: #FFFFFF !important;
+}
+
+.nav__link--active::after {
+  background-color: #FFFFFF !important;
+}
+
+.hire-me-pill {
+  background-color: rgba(16, 10, 22, 0.55) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.hire-me-pill:hover {
+  background-color: rgba(16, 10, 22, 0.78) !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+.hero__subheadline,
+.hero__tags--plain .hero__tag,
+.hero__intro,
+.about-hero__body,
+.contact-page__intro,
+.info-group h4,
+.info-group h2 {
+  color: #E9D5FF !important;
+}
+
+.hero__headline .bright,
+.about-hero__headline .bright,
+.contact-page__title .bright {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E9D5FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-num {
+  color: #E9D5FF !important;
+}
+
+.btn--secondary {
+  background-color: rgba(16, 10, 22, 0.48) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
 }
 
 html,

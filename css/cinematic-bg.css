@@ -20,13 +20,10 @@ body {
   z-index: 1;
 }
 
-/* Header shares the exact same continuous top gradient */
+/* Header z-index layer (glass styling handled by css/liquid-glass.css) */
 header.header,
 body > nav {
-  background: transparent !important;
-  background-color: transparent !important;
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-  z-index: 900 !important;
+  z-index: 950 !important;
 }
 
 .form-result-screen {

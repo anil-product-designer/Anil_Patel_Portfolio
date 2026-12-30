@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Anil Patel — Product Designer</title>
     <meta name="description"
         content="Product Designer with 2+ years of experience working across SaaS, AI, and mobile products, focused on simplifying workflows and building reliable user experiences.">
@@ -53,9 +53,43 @@
     <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="css/type-system.css?v=1">
   <link rel="stylesheet" href="css/cinematic-bg.css?v=1">
+    <style>
+        html.intro-locking, html.intro-locking body { overflow: hidden; height: 100%; }
+        #intro { position: fixed; inset: 0; z-index: 10000; background: #08070d; }
+        #intro canvas { display: block; width: 100%; height: 100%; }
+        #intro button {
+            font-family: 'Stage Grotesk', system-ui, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.2;
+            min-height: 44px;
+            padding: 10px 20px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(42, 24, 80, 0.65);
+            color: #ffffff;
+            cursor: pointer;
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: transform 120ms cubic-bezier(.23, 1, .32, 1), border-color 200ms cubic-bezier(.23, 1, .32, 1), background-color 200ms cubic-bezier(.23, 1, .32, 1);
+            z-index: 10002;
+        }
+        #intro button:active { transform: scale(0.97); }
+        @media (hover: hover) {
+            #intro button:hover { border-color: #c084fc; background: rgba(66, 36, 122, 0.78); }
+        }
+        #intro button:focus-visible { outline: 2px solid #c084fc; outline-offset: 2px; }
+        #skip, #snd { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+        #skip { right: calc(16px + env(safe-area-inset-right, 0px)); }
+        #snd { left: calc(16px + env(safe-area-inset-left, 0px)); }
+        #site { position: relative; min-height: 100%; }
+    </style>
 </head>
 
 <body>
+    <div id="intro"><button id="skip" type="button">Skip intro</button></div>
+    <div id="site">
     <canvas id="architectural-bg" class="architectural-bg"></canvas>
     <!-- Header & Nav -->
     <header class="header">
@@ -428,12 +462,24 @@
             </div>
         </div>
     </footer>
+    </div>
 
     <script src="js/tool-stack.js"></script>
     <script src="js/architectural-bg.js"></script>
     <script src="js/script.js"></script>
     <script src="js/visualizer.js"></script>
     <script>lucide.createIcons();</script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/BokehShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/BokehPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="js/intro.js"></script>
 </body>
 
 </html>

@@ -981,8 +981,8 @@ ul {
   position: absolute;
   top: 24px;
   right: 24px;
-  color: var(--violet-bright);
-  opacity: 0.28;
+  color: var(--text);
+  opacity: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;

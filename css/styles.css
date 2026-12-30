@@ -390,7 +390,7 @@ ul {
   width: 22px;
   height: 2px;
   background-color: var(--text);
-  transition: transform var(--t-ui) var(--ease-out)-in-out, opacity var(--t-ui) var(--ease-out)-in-out, background-color var(--t-ui) var(--ease-out)-in-out;
+  transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) var(--ease-out), background-color var(--t-ui) var(--ease-out);
   border-radius: 2px;
 }
 

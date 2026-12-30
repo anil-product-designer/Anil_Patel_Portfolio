@@ -25,8 +25,22 @@
   color: #FFFFFF !important;
 }
 
-.nav__link--active::after {
-  background-color: #FFFFFF !important;
+@media (min-width: 1025px) {
+  .nav__link--active::after {
+    background-color: #FFFFFF !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav__links .nav__link--active {
+    color: #C084FC !important;
+    font-weight: 700;
+  }
+
+  .nav__links .nav__link--active::after {
+    background-color: transparent !important;
+    color: #C084FC !important;
+  }
 }
 
 .hire-me-pill {

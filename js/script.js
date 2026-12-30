@@ -21,6 +21,53 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Header Active Section Scroll-Spy (index.html)
+    const sectionNavLinks = Array.from(document.querySelectorAll('.nav__links .nav__link[href^="#"]'));
+    const observedSections = sectionNavLinks
+        .map(link => {
+            const targetId = link.getAttribute('href').slice(1);
+            const section = targetId ? document.getElementById(targetId) : null;
+            return section ? { link, section } : null;
+        })
+        .filter(Boolean);
+
+    if (observedSections.length > 0) {
+        const setActiveNavLink = (activeLink) => {
+            sectionNavLinks.forEach(l => l.classList.remove('nav__link--active'));
+            if (activeLink) activeLink.classList.add('nav__link--active');
+        };
+
+        const updateActiveNavOnScroll = () => {
+            const scrollMarker = window.scrollY + Math.min(window.innerHeight * 0.35, 240);
+            let current = observedSections[0];
+            for (const item of observedSections) {
+                if (item.section.offsetTop <= scrollMarker) {
+                    current = item;
+                }
+            }
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+                current = observedSections[observedSections.length - 1];
+            }
+            setActiveNavLink(current.link);
+        };
+
+        sectionNavLinks.forEach(link => {
+            link.addEventListener('click', () => setActiveNavLink(link));
+        });
+
+        let navSpyTicking = false;
+        window.addEventListener('scroll', () => {
+            if (!navSpyTicking) {
+                requestAnimationFrame(() => {
+                    updateActiveNavOnScroll();
+                    navSpyTicking = false;
+                });
+                navSpyTicking = true;
+            }
+        }, { passive: true });
+        updateActiveNavOnScroll();
+    }
+
 
 
     // Scroll Reveal Observer

@@ -1978,10 +1978,6 @@ ul {
     grid-column: span 4;
   }
 
-  .specialization__grid .specialization-card:first-child {
-    grid-column: span 8;
-  }
-
   .experience-card {
     padding: var(--space-24);
   }
@@ -2781,18 +2777,6 @@ button,
 .hero__tag-sep {
   color: var(--violet-bright);
   opacity: 0.6;
-}
-/* Vary Specialization Grid (avoid repetitive 3-equal-column row) */
-@media (min-width: 1025px) {
-  .specialization__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .specialization__grid .specialization-card:first-child {
-    grid-column: span 2;
-  }
-  .specialization__grid .specialization-card {
-    grid-column: span 1;
-  }
 }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 

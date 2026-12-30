@@ -2092,7 +2092,7 @@ ul {
   /* Image on top, content below */
   .hero__image-wrapper {
     grid-column: 1 / -1;
-    justify-self: center;
+    justify-self: start;
     order: 1;
     margin-bottom: 0;
   }
@@ -2752,21 +2752,25 @@ button,
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
 @media (max-width: 1023px) {
+  .hero {
+    min-height: auto;
+  }
+
   .hero .container {
     grid-template-columns: 1fr;
-    row-gap: 24px;
-    padding-top: calc(var(--nav-height) + var(--space-48));
-    padding-bottom: var(--space-64);
+    row-gap: 16px;
+    padding-top: calc(var(--nav-height) + var(--space-24));
+    padding-bottom: var(--space-48);
   }
 
   .hero__image-wrapper {
     grid-column: 1 / -1;
     order: 1;
-    justify-self: center;
-    margin-inline: auto;
-    width: 280px;
-    height: 280px;
-    max-width: 280px;
+    justify-self: start;
+    margin-inline: 0;
+    width: 180px;
+    height: 180px;
+    max-width: 180px;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
   }
@@ -2797,14 +2801,19 @@ button,
 }
 
 @media (max-width: 599px) {
+  .hero .container {
+    padding-top: calc(var(--nav-height) + var(--space-16));
+    padding-bottom: var(--space-32);
+  }
+
   .hero__greeting {
     font-size: 16px;
   }
 
   .hero__image-wrapper {
-    width: 200px;
-    height: 200px;
-    max-width: 200px;
+    width: 140px;
+    height: 140px;
+    max-width: 140px;
   }
 
   .hero__cta {

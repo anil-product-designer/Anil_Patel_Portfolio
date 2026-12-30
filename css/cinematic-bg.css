@@ -6,12 +6,12 @@
 
 :root {
   --cbg-base: #06060b;
-  --cbg-violet-core: rgba(124, 58, 237, 0.28);
-  --cbg-violet-mid: rgba(109, 40, 217, 0.14);
-  --cbg-violet-deep: rgba(76, 29, 149, 0.14);
-  --cbg-grid-line: rgba(168, 85, 247, 0.032);
-  --cbg-diag-line: rgba(192, 132, 252, 0.085);
-  --cbg-plane-fill: rgba(124, 58, 237, 0.055);
+  --cbg-violet-core: rgba(124, 58, 237, 0.42);
+  --cbg-violet-mid: rgba(109, 40, 217, 0.20);
+  --cbg-violet-deep: rgba(76, 29, 149, 0.22);
+  --cbg-grid-line: rgba(168, 85, 247, 0.05);
+  --cbg-diag-line: rgba(192, 132, 252, 0.14);
+  --cbg-plane-fill: rgba(124, 58, 237, 0.11);
   --cbg-px: 0px;
   --cbg-py: 0px;
   --cbg-scroll: 0px;
@@ -20,6 +20,21 @@
 html,
 body {
   background-color: var(--cbg-base) !important;
+}
+
+/* Keep all page content above .cinematic-bg (z-index: 0) */
+body > *:not(.cinematic-bg):not(script):not(style) {
+  position: relative;
+  z-index: 1;
+}
+
+header.header,
+nav {
+  z-index: 900 !important;
+}
+
+.form-result-screen {
+  z-index: 1100 !important;
 }
 
 /* Hide legacy canvas when cinematic CSS background is active */
@@ -33,7 +48,7 @@ body {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
   background-color: var(--cbg-base);
@@ -79,13 +94,13 @@ body {
 }
 
 .cinematic-bg__plane--primary {
-  background: linear-gradient(128deg, rgba(124, 58, 237, 0.08) 0%, rgba(168, 85, 247, 0.02) 42%, transparent 68%);
+  background: linear-gradient(128deg, rgba(124, 58, 237, 0.12) 0%, rgba(168, 85, 247, 0.04) 45%, transparent 70%);
   clip-path: polygon(54% 0%, 100% 0%, 100% 72%, 28% 100%);
   border-left: 1px solid var(--cbg-diag-line);
 }
 
 .cinematic-bg__plane--secondary {
-  background: linear-gradient(142deg, rgba(168, 85, 247, 0.05) 0%, transparent 58%);
+  background: linear-gradient(142deg, rgba(168, 85, 247, 0.08) 0%, transparent 60%);
   clip-path: polygon(70% 0%, 100% 18%, 100% 92%, 44% 100%);
 }
 
@@ -107,6 +122,8 @@ body {
 }
 
 /* Smooth Section Transitions (avoid abrupt solid blocks over the gradient) */
+section,
+.hero,
 .about,
 .work,
 .philosophy,

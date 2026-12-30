@@ -276,3 +276,121 @@ button:active,
     transform: translateY(-4px);
   }
 }
+
+
+/* 8. Cross-Case-Study Grid Alignment & Responsive Fixes */
+html,
+body {
+  overflow-x: hidden;
+}
+
+.site-footer {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.decision-card > *,
+.hero-meta > *,
+.states-grid > *,
+.reflection-grid > *,
+.outcome-row > *,
+.three-col-grid > *,
+.pain-grid > *,
+.psych-grid > *,
+.metrics-grid > *,
+.inspiration-grid > *,
+.principles-grid > *,
+.edge-grid > *,
+.problem-flow > *,
+.research-methods > *,
+.kpi-grid > *,
+.mvp-grid > *,
+.mono-grid > *,
+.ia-nav > *,
+.objective-items > *,
+.screen-row > *,
+.impact-items > *,
+.learnings-grid > *,
+.dem-grid > *,
+.project-nav-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .psych-grid,
+  .dem-grid,
+  .objective-items,
+  .ia-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .states-grid,
+  .outcome-row,
+  .metrics-grid,
+  .principles-grid,
+  .research-methods,
+  .kpi-grid,
+  .mvp-grid,
+  .mono-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .problem-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .reflection-grid,
+  .three-col-grid,
+  .pain-grid,
+  .edge-grid,
+  .impact-items,
+  .learnings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inspiration-grid,
+  .screen-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .psych-grid,
+  .dem-grid,
+  .objective-items,
+  .ia-nav,
+  .problem-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .states-grid,
+  .reflection-grid,
+  .outcome-row,
+  .three-col-grid,
+  .pain-grid,
+  .metrics-grid,
+  .principles-grid,
+  .edge-grid,
+  .research-methods,
+  .kpi-grid,
+  .mvp-grid,
+  .mono-grid,
+  .impact-items,
+  .learnings-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .psych-grid,
+  .dem-grid,
+  .objective-items,
+  .ia-nav,
+  .problem-flow {
+    grid-template-columns: 1fr;
+  }
+}

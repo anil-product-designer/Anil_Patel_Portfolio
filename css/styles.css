@@ -430,10 +430,11 @@ ul {
 .hero__headline {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 800;
-  font-size: clamp(40px, 7vw, 80px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  margin-bottom: 32px;
+  font-size: clamp(32px, 4vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0 0 16px;
 }
 
 .hero__subline {
@@ -453,26 +454,11 @@ ul {
   font-weight: 500;
   line-height: 1.4;
   color: #E9D5FF;
-  margin: 0 0 8px;
-}
-
-.hero__role {
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #C4B5D9;
   margin: 0 0 16px;
 }
 
 .light-mode .hero__greeting {
   color: #6d28d9;
-}
-
-.light-mode .hero__role {
-  color: #5b21b6;
 }
 
 .hero__cta {
@@ -2118,11 +2104,6 @@ ul {
     text-align: left;
   }
 
-  .hero__headline {
-    font-size: clamp(36px, 10vw, 52px);
-    margin-bottom: 20px;
-  }
-
   .hero__subline {
     font-size: 17px;
     margin-bottom: 28px;
@@ -2382,10 +2363,6 @@ ul {
     row-gap: 28px;
   }
 
-  .hero__headline {
-    font-size: clamp(30px, 9vw, 40px);
-  }
-
   .hero__subline {
     font-size: 15px;
   }
@@ -2620,12 +2597,13 @@ a svg {
 
 /* Hero Positioning Subheadline */
 .hero__subheadline {
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-family: 'Stage Grotesk', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
   line-height: 1.65;
   color: var(--text-muted);
   max-width: 60ch;
-  margin-top: 16px;
-  margin-bottom: 24px;
+  margin: 0;
 }
 
 /* Contact Copy Email & Form Status */

@@ -153,38 +153,58 @@ h1:not(.hero__greeting), .about-hero__headline, .contact-page__title, .hero-titl
 
 .hero h1.hero__greeting {
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0;
   margin: 0 0 16px;
 }
 
-@media (max-width: 599px) {
-  .hero h1.hero__greeting {
-    font-size: 16px;
-  }
-}
-
 .hero p.hero__headline {
   font-family: var(--font-display);
-  font-size: clamp(32px, 4vw, 60px);
+  font-size: clamp(36px, 5vw, 80px);
   font-weight: 800;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
   max-width: none;
-  margin: 0 0 16px;
+  margin: 0 0 24px;
+}
+
+.hero .hero__headline-line,
+.hero .hero__intro-line {
+  display: block;
 }
 
 .hero p.hero__subheadline {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
   letter-spacing: 0;
   color: var(--text-muted);
+  max-width: none;
   margin: 0;
+}
+
+.hero .hero__cta .btn {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  height: 56px;
+  min-height: 56px;
+  padding: 0 32px;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .hero h1.hero__greeting {
+    font-size: 18px;
+  }
+
+  .hero p.hero__subheadline {
+    font-size: 16px;
+  }
 }
 
 h2, .section-title, .contact-strip h2, .tool-hero h2 {

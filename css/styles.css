@@ -453,11 +453,26 @@ ul {
   font-weight: 500;
   line-height: 1.4;
   color: #E9D5FF;
+  margin: 0 0 8px;
+}
+
+.hero__role {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C4B5D9;
   margin: 0 0 16px;
 }
 
 .light-mode .hero__greeting {
   color: #6d28d9;
+}
+
+.light-mode .hero__role {
+  color: #5b21b6;
 }
 
 .hero__cta {
